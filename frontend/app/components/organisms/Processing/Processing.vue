@@ -33,10 +33,11 @@ watch(
 
       router.push(`/results/${resultId}`)
     } else if (status === 'error') {
+      const isRateLimited = wizardStore.submissionError?.status === 429
 
       wizardStore.$reset()
       
-      router.push('/error')
+      router.push(isRateLimited ? '/error?reason=rate-limit' : '/error')
     }
   },
   { immediate: true }

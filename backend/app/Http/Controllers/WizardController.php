@@ -2,33 +2,17 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
+use App\Http\Requests\SubmitWizardRequest;
 use App\Models\Submission;
 use App\Services\RejectionAnalysisService;
 
 class WizardController extends Controller
 {
-    public function submit(Request $request, RejectionAnalysisService $analysisService)
+    public function submit(SubmitWizardRequest $request, RejectionAnalysisService $analysisService)
     {
-        $validated = $request->validate([
-            'role'             => 'required|string|max:255',
-            'industry'         => 'required|string|max:255',
-            'country'          => 'required|string|max:255',
-            'experience_level' => 'required|in:Entry Level,Mid Level,Senior Level,Executive',
-            'stage'            => 'required|string',
-            'feedback'         => 'required|in:Positive,Negative,Neutral,None',
-            'notes'            => 'nullable|string',
-            'salary_discussed' => 'required|in:Yes,No',
-            'currency'         => 'nullable|string|max:10',
-            'period'           => 'nullable|in:Monthly,Yearly',
-            'salary_type'      => 'nullable|in:Gross,Net',
-            'amount'           => 'nullable|numeric|min:0',
-            'job_description'  => 'nullable|string',
-            'overall_impression' => 'nullable|string',
-            'cv'               => 'nullable|file|mimes:pdf,doc,docx|max:5120',
-        ]);
+        $validated = $request->validated();
 
         $submission = Submission::create(collect($validated)->except('cv')->toArray());
 
@@ -41,7 +25,7 @@ class WizardController extends Controller
 
             return response()->json([
                 'success'  => true,
-                'id'       => $submission->id,
+                'id'       => $submission->public_id,
                 'analysis' => $submission->analysis,
             ], 201);
         }
@@ -60,17 +44,17 @@ class WizardController extends Controller
 
         return response()->json([
             'success'  => true,
-            'id'       => $submission->id,
+            'id'       => $submission->public_id,
             'analysis' => $submission->analysis,
         ], 201);
     }
 
     public function getSubmission($id)
     {
-        $submission = Submission::findOrFail($id);
+        $submission = Submission::where('public_id', $id)->firstOrFail();
 
         return response()->json([
-            'id'       => $submission->id,
+            'id'       => $submission->public_id,
             'analysis' => $submission->analysis,
         ], 200);
     }

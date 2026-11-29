@@ -14,17 +14,18 @@
   "dependencies": {
     "@nuxtjs/device": "^4.0.0",
     "@pinia/nuxt": "^0.11.3",
+    "@tailwindcss/typography": "^0.5.19",
     "@tailwindcss/vite": "^4.1.18",
+    "dompurify": "^3.5.0",
     "i18n-iso-countries": "^7.14.0",
     "iso-country-currency": "^0.7.2",
+    "marked": "^17.0.4",
     "nuxt": "^4.3.0",
     "pinia": "^3.0.4",
+    "tailwind-scrollbar": "^4.0.2",
     "tailwindcss": "^4.1.18",
     "vue": "^3.5.27",
-    "vue-router": "^4.6.4",
-    "@tailwindcss/typography": "^0.5.19",
-    "marked": "^17.0.4",
-    "tailwind-scrollbar": "^4.0.2"
+    "vue-router": "^4.6.4"
   },
   "devDependencies": {
     "eslint": "^10.0.3",
