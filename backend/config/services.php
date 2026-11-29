@@ -37,6 +37,11 @@ return [
 
     'openai' => [
         'key' => env('OPENAI_API_KEY'),
+        'model' => env('OPENAI_MODEL', 'gpt-5.4-mini'),
+        // max_completion_tokens: reasoning + answer. 16000 also fits gpt-4o-mini's 16,384 output limit.
+        'max_tokens' => (int) env('OPENAI_MAX_TOKENS', 16000),
+        // Sent to reasoning models only (none, low, medium, high, ... depending on the model). Empty = model default.
+        'reasoning_effort' => env('OPENAI_REASONING_EFFORT', 'low'),
     ],
 
 ];

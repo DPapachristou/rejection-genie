@@ -37,7 +37,20 @@ class SubmitWizardRequest extends FormRequest
             'amount'             => 'nullable|numeric|min:0',
             'job_description'    => 'nullable|string|max:10000',
             'overall_impression' => 'nullable|string|max:5000',
-            'cv'                 => 'nullable|file|mimes:pdf,doc,docx|max:5120',
+            // PDF only: Chat Completions accepts only PDF files as file inputs.
+            'cv'                 => 'nullable|file|mimes:pdf|max:5120',
+        ];
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    public function messages(): array
+    {
+        return [
+            'cv.file'  => 'Please upload your CV as a PDF.',
+            'cv.mimes' => 'Please upload your CV as a PDF.',
+            'cv.max'   => 'Your CV must be 5 MB or smaller.',
         ];
     }
 }

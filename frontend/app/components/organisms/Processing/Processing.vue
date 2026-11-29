@@ -1,19 +1,26 @@
 <template>
-    <div class="flex flex-col items-center justify-center w-full text-center gap-6 h-full">
-    <h1 class="text-white text-3xl">Please wait while we are analyzing your data...</h1>
-    <div :class="style.spinner">
-      <div :class="style.bounce1"></div>
-      <div :class="style.bounce2"></div>
-      <div :class="style.bounce3"></div>
-    </div>
-    </div>
-
+  <div class="site-container py-12 mobile:py-8">
+    <Card
+      class="w-full max-w-[560px] mx-auto px-10 py-12 text-center mobile:px-6 mobile:py-10"
+      role="status"
+      aria-live="polite"
+    >
+      <div :class="style.spinner" aria-hidden="true"></div>
+      <h1 class="mt-8 text-[clamp(24px,3vw,30px)] font-bold leading-[1.2] tracking-[-0.02em]">
+        Analyzing your rejection&hellip;
+      </h1>
+      <p class="mt-3 text-muted">
+        This can take up to a minute. Please keep this page open.
+      </p>
+    </Card>
+  </div>
 </template>
 
 <script setup>
 import style from './Processing.module.scss'
 import { watch } from 'vue'
 import { useWizardStore } from '~/stores/wizard'
+import Card from '~/components/atoms/Card/Card.vue'
 
 const router = useRouter()
 const wizardStore = useWizardStore()
@@ -36,7 +43,7 @@ watch(
       const isRateLimited = wizardStore.submissionError?.status === 429
 
       wizardStore.$reset()
-      
+
       router.push(isRateLimited ? '/error?reason=rate-limit' : '/error')
     }
   },

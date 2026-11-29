@@ -1,51 +1,39 @@
 <template>
-    <select 
+    <select
       v-if="type === 'dropdown' || type === 'select'"
       @change="$emit('update:modelValue', $event.target.value)"
       :placeholder="placeholder"
       :value="modelValue"
-      :class="[
-        'bg-gray-50 border text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-white-700 dark:border-gray-600 text-gray-900 shadow-sm',
-         error 
-            ? 'border-red-200 bg-red-50 focus:ring-2 focus:ring-red-200' 
-            : 'border-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 bg-white'
-         ]"
+      :class="[baseClasses, 'h-11 dense:h-10 cursor-pointer', modelValue ? 'text-text' : 'text-muted', stateClasses]"
     >
-      <option 
-      value="" 
-      disabled class="text-gray-900"
+      <option
+      value=""
+      disabled
+      hidden
       :selected="!modelValue"
       >
       {{ placeholder }}
       </option>
-      <option v-for="opt in option" :key="opt" :value="opt">
+      <option v-for="opt in option" :key="opt" :value="opt" class="bg-surface-2 text-text">
         {{ opt }}
       </option>
     </select>
 
-    <textarea 
+    <textarea
       v-else-if="type === 'textarea'"
       @input="$emit('update:modelValue', $event.target.value)"
       :placeholder="placeholder"
       :value="modelValue"
-      :class="['bg-gray-50 border text-sm rounded-lg block w-full p-2.5 shadow-sm text-gray-900 h-46', 
-          error 
-            ? 'border-red-500 bg-red-200 focus:ring-2 focus:ring-red-200' 
-            : 'border-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 bg-white'
-      ]"
+      :class="[baseClasses, 'h-46 desktop:h-36 dense:h-24 resize-y text-text', stateClasses]"
     ></textarea>
 
-    <input 
+    <input
       v-else
       :type="type"
       :value="modelValue"
       @input="$emit('update:modelValue', $event.target.value)"
       :placeholder="placeholder"
-      :class="['bg-gray-50 border text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-white-700 dark:border-gray-600 text-gray-900 shadow-sm', 
-            error 
-            ? 'border-red-500 bg-red-200 focus:ring-2 focus:ring-red-200' 
-            : 'border-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 bg-white'
-      ]"
+      :class="[baseClasses, 'h-11 dense:h-10 text-text', stateClasses]"
     />
 </template>
 
@@ -73,5 +61,18 @@ const props = defineProps({
     default: ''
   }
 });
+
+const baseClasses = [
+  'block w-full px-3.5 py-2.5 text-[15px] leading-normal',
+  'bg-surface-2 placeholder:text-muted',
+  'border rounded-control outline-none transition-[border-color,box-shadow] duration-150',
+  'focus:ring-[3px]',
+];
+
+const stateClasses = computed(() => (
+  props.error
+    ? 'border-danger focus:border-danger focus:ring-danger/25'
+    : 'border-border focus:border-gold focus:ring-gold/20'
+));
 
 </script>

@@ -1,11 +1,11 @@
 <template>
-  <NuxtLayout name="wizard">
-    <div class="w-full mx-auto px-6">
-      <Wizard />
-    </div>
-  </NuxtLayout>
+  <div class="site-container fit:h-full">
+    <Wizard />
+  </div>
 </template>
 
 <script setup>
 import Wizard from '~/components/organisms/Wizard.vue';
+
+definePageMeta({ layout: 'wizard' });
 </script>

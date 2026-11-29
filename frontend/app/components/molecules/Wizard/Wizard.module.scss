@@ -1,11 +1,11 @@
 .formGroup {
-  margin-bottom: 12px;
+  margin-bottom: var(--field-gap, 12px); // the dense wizard layout sets --field-gap on the field container
   animation: fadeSlideUp 0.5s ease-out both;
 }
  
 .errorMessage {
   font-size: 12px;
-  color: #e85454;
+  color: var(--color-danger);
   margin-top: 6px;
   display: flex;
   align-items: center;

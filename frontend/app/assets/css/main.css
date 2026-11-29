@@ -2,10 +2,99 @@
 @plugin "tailwind-scrollbar";
 @plugin "@tailwindcss/typography";
 
-@theme {
-  --color-brand-gray: #2B2B2B;
-  --color-custom-gray: #636e72;
-  --color-testimonial-bg: #FBE4AB;
+/*
+ * Design tokens (source: docs/home.html).
+ * `static` makes Tailwind always emit these as CSS variables, so SCSS modules
+ * can read them even when no utility class uses a given token.
+ * Utilities: bg-bg, bg-surface, bg-surface-2, border-border, text-gold,
+ * border-gold-soft, text-text, text-muted, rounded-card, rounded-control,
+ * max-w-page, font-sans, font-serif.
+ */
+@theme static {
+  --color-bg: #2b2b2b;
+  --color-surface: #333333;
+  --color-surface-2: #3a3a3a;
+  --color-border: #474747;
+  --color-gold: #c29a4a;
+  --color-gold-hover: #d0a956;
+  --color-gold-soft: rgb(194 154 74 / 0.35);
+  --color-text: #f2f2f2;
+  --color-muted: #a8a8a8;
+  --color-on-gold: #1f1f1f;
+  --color-danger: #e85454;
+
+  --radius-card: 14px;
+  --radius-control: calc(var(--radius-card) - 4px);
+
+  --container-page: 1120px;
+
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+}
+
+/* The mockup's short token names, for SCSS modules and plain CSS. */
+:root {
+  --bg: var(--color-bg);
+  --surface: var(--color-surface);
+  --surface-2: var(--color-surface-2);
+  --border: var(--color-border);
+  --gold: var(--color-gold);
+  --gold-soft: var(--color-gold-soft);
+  --text: var(--color-text);
+  --muted: var(--color-muted);
+  --radius: var(--radius-card);
+  --container: var(--container-page);
+}
+
+/* The mockup's single breakpoint. */
+@custom-variant mobile (@media (max-width: 860px));
+@custom-variant desktop (@media (min-width: 861px));
+/* Desktop with enough height to lock a page to the viewport (used by the wizard). */
+@custom-variant fit (@media (min-width: 861px) and (min-height: 720px));
+/* Exact opposite of `fit`: the page scrolls normally (mobile, or short desktop windows). */
+@custom-variant flow (@media not all and (min-width: 861px) and (min-height: 720px));
+/* Desktop windows too short for the spacious wizard layout, which therefore needs min-height: 690px.
+   Measured on the production build (1440 and 1920 wide): the tallest step (Hiring Process) needs 681px
+   for every step to fit with Continue visible and no scrolling; rounded up to 690px. Re-measure if the
+   wizard's spacing, header or fields change. */
+@custom-variant dense (@media (min-width: 861px) and (height < 690px));
+/* Desktop windows below the `fit` height (dense, plus the 690–719px band): the wizard is
+   centered with a min-height instead of being locked to the viewport. */
+@custom-variant short (@media (min-width: 861px) and (height < 720px));
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+
+  /* Smooth scrolling for plain in-page anchors. Router navigations set their own behaviour
+     (app/router.options.ts), so page changes still jump instantly. */
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--color-text);
+    background: var(--color-bg);
+  }
+}
+
+/* Page container: same width for header, content and footer. */
+@utility site-container {
+  width: min(100% - 40px, var(--container-page));
+  margin-inline: auto;
+}
+
+@utility eyebrow {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-gold);
 }
 
 html,
