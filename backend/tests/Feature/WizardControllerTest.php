@@ -4,7 +4,11 @@ namespace Tests\Feature;
 
 use App\Models\Submission;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\Client\Request;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Log;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Illuminate\Support\Str;
 use Tests\TestCase;
 
@@ -12,20 +16,50 @@ class WizardControllerTest extends TestCase
 {
     use RefreshDatabase;
 
-    private const FAKE_ANALYSIS = 'You did great — here is what to try next.';
+    private const FAKE_ANALYSIS = [
+        'likely_reasons' => [
+            ['title' => 'Testing experience was unclear', 'explanation' => 'The role asked for testing and it did not come up.'],
+            ['title' => 'Strong competition at this stage', 'explanation' => 'Technical rounds often have several good candidates.'],
+        ],
+        'next_steps' => [
+            ['action' => 'Add a project with unit tests.', 'why' => 'It shows the skill they asked for.'],
+            ['action' => 'Prepare two debugging stories.', 'why' => 'Technical interviews often ask for them.'],
+            ['action' => 'Ask for feedback politely.', 'why' => 'It often works after a few days.'],
+        ],
+        'pep_talk' => 'Reaching the technical round means your CV works. Keep going.',
+    ];
+
+    private const LEGACY_MARKDOWN = "## What likely went wrong\n\nYou did great — here is what to try next.";
+
+    /** The message content the faked OpenAI API replies with. */
+    private string $openAiContent;
+
+    /** The finish_reason the faked OpenAI API replies with. */
+    private string $openAiFinishReason = 'stop';
 
     protected function setUp(): void
     {
         parent::setUp();
 
+        $this->openAiContent = json_encode(self::FAKE_ANALYSIS);
+
         Http::preventStrayRequests();
         Http::fake([
-            'api.openai.com/*' => Http::response([
+            'api.openai.com/*' => fn () => Http::response([
                 'choices' => [
-                    ['message' => ['content' => self::FAKE_ANALYSIS]],
+                    ['message' => ['content' => $this->openAiContent], 'finish_reason' => $this->openAiFinishReason],
+                ],
+                'usage' => [
+                    'completion_tokens' => 16000,
+                    'completion_tokens_details' => ['reasoning_tokens' => 15200],
                 ],
             ]),
         ]);
+    }
+
+    private function fakeOpenAiContent(string $content): void
+    {
+        $this->openAiContent = $content;
     }
 
     private function validPayload(): array
@@ -41,25 +75,146 @@ class WizardControllerTest extends TestCase
         ];
     }
 
-    public function test_valid_submit_returns_201_with_uuid_and_stores_analysis(): void
+    public function test_valid_submit_returns_201_with_uuid_and_stores_structured_analysis(): void
     {
         $response = $this->postJson('/api/wizard/submit', $this->validPayload());
 
         $response->assertStatus(201)
-            ->assertJson(['success' => true, 'analysis' => self::FAKE_ANALYSIS]);
+            ->assertJson(['success' => true, 'status' => 'ready', 'analysis' => self::FAKE_ANALYSIS]);
 
         $id = $response->json('id');
         $this->assertTrue(Str::isUuid($id));
 
-        $this->assertDatabaseHas('submissions', [
-            'public_id' => $id,
-            'analysis'  => self::FAKE_ANALYSIS,
-        ]);
+        $stored = Submission::where('public_id', $id)->firstOrFail()->analysis;
+        $this->assertSame(self::FAKE_ANALYSIS, json_decode($stored, true));
 
         Http::assertSentCount(1);
     }
 
-    public function test_get_submission_by_uuid_returns_analysis(): void
+    /** Submits once and returns the JSON body sent to OpenAI. */
+    private function submitAndCaptureOpenAiBody(): array
+    {
+        $this->postJson('/api/wizard/submit', $this->validPayload())->assertStatus(201);
+
+        Http::assertSentCount(1);
+
+        return Http::recorded()[0][0]->data();
+    }
+
+    public function test_gpt_4o_mini_request_sends_temperature_and_no_reasoning_effort(): void
+    {
+        config([
+            'services.openai.model' => 'gpt-4o-mini',
+            'services.openai.max_tokens' => 16000,
+            'services.openai.reasoning_effort' => 'low',
+        ]);
+
+        $body = $this->submitAndCaptureOpenAiBody();
+
+        $this->assertSame('gpt-4o-mini', $body['model']);
+        $this->assertSame(0.7, $body['temperature']);
+        $this->assertSame(16000, $body['max_completion_tokens']);
+        $this->assertArrayNotHasKey('max_tokens', $body);
+        $this->assertArrayNotHasKey('reasoning_effort', $body);
+        $this->assertSame('json_schema', $body['response_format']['type']);
+        $this->assertTrue($body['response_format']['json_schema']['strict']);
+    }
+
+    public static function reasoningModels(): array
+    {
+        return [
+            'gpt-5.4-mini' => ['gpt-5.4-mini'],
+            'gpt-6.1-terra' => ['gpt-6.1-terra'],
+        ];
+    }
+
+    #[DataProvider('reasoningModels')]
+    public function test_reasoning_model_request_sends_reasoning_effort_and_no_temperature(string $model): void
+    {
+        config([
+            'services.openai.model' => $model,
+            'services.openai.max_tokens' => 12000,
+            'services.openai.reasoning_effort' => 'medium',
+        ]);
+
+        $body = $this->submitAndCaptureOpenAiBody();
+
+        $this->assertSame($model, $body['model']);
+        $this->assertSame('medium', $body['reasoning_effort']);
+        $this->assertSame(12000, $body['max_completion_tokens']);
+        $this->assertArrayNotHasKey('temperature', $body);
+        $this->assertArrayNotHasKey('max_tokens', $body);
+        $this->assertTrue($body['response_format']['json_schema']['strict']);
+    }
+
+    public function test_empty_reasoning_effort_is_not_sent(): void
+    {
+        config(['services.openai.model' => 'gpt-5.4-mini', 'services.openai.reasoning_effort' => '']);
+
+        $body = $this->submitAndCaptureOpenAiBody();
+
+        $this->assertArrayNotHasKey('reasoning_effort', $body);
+        $this->assertArrayNotHasKey('temperature', $body);
+    }
+
+    public function test_docx_cv_upload_returns_422_without_calling_openai(): void
+    {
+        $docx = UploadedFile::fake()->create(
+            'cv.docx',
+            100,
+            'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+        );
+
+        $this->post('/api/wizard/submit', $this->validPayload() + ['cv' => $docx], ['Accept' => 'application/json'])
+            ->assertStatus(422)
+            ->assertJsonValidationErrors(['cv' => 'Please upload your CV as a PDF.']);
+
+        $this->assertDatabaseCount('submissions', 0);
+        Http::assertNothingSent();
+    }
+
+    public function test_pdf_cv_upload_is_sent_to_openai_as_a_file_part(): void
+    {
+        $pdfBytes = "%PDF-1.4\n1 0 obj << /Type /Catalog >> endobj\ntrailer << /Root 1 0 R >>\n%%EOF\n";
+        $pdf = UploadedFile::fake()->createWithContent('my-cv.pdf', $pdfBytes);
+
+        $this->post('/api/wizard/submit', $this->validPayload() + ['cv' => $pdf], ['Accept' => 'application/json'])
+            ->assertStatus(201)
+            ->assertJson(['status' => 'ready']);
+
+        $userContent = Http::recorded()[0][0]->data()['messages'][1]['content'];
+
+        $this->assertIsArray($userContent);
+        $this->assertSame('text', $userContent[0]['type']);
+        $this->assertStringContainsString('A CV/resume has been attached', $userContent[0]['text']);
+        $this->assertSame([
+            'type' => 'file',
+            'file' => [
+                'filename'  => 'my-cv.pdf',
+                'file_data' => 'data:application/pdf;base64,' . base64_encode($pdfBytes),
+            ],
+        ], $userContent[1]);
+    }
+
+    public function test_cut_off_reply_is_logged_and_stores_failure_message(): void
+    {
+        Log::spy();
+        $this->openAiFinishReason = 'length';
+        // Even a reply that happens to be valid JSON is rejected when it was cut off.
+        $id = $this->postJson('/api/wizard/submit', $this->validPayload())
+            ->assertStatus(201)
+            ->assertJson(['status' => 'message', 'analysis' => Submission::FAILURE_MESSAGE])
+            ->json('id');
+
+        $this->assertDatabaseHas('submissions', ['public_id' => $id, 'analysis' => Submission::FAILURE_MESSAGE]);
+
+        Log::shouldHaveReceived('error')->once()->withArgs(
+            fn (string $message, array $context) => str_contains($context['error'], 'finish_reason: length')
+                && str_contains($context['error'], 'reasoning: 15200')
+        );
+    }
+
+    public function test_get_submission_returns_ready_status_analysis_and_context(): void
     {
         $id = $this->postJson('/api/wizard/submit', $this->validPayload())->json('id');
 
@@ -67,8 +222,94 @@ class WizardControllerTest extends TestCase
             ->assertOk()
             ->assertExactJson([
                 'id'       => $id,
+                'status'   => 'ready',
                 'analysis' => self::FAKE_ANALYSIS,
+                'context'  => [
+                    'role'     => 'Backend Developer',
+                    'stage'    => 'Technical Interview',
+                    'feedback' => 'None',
+                ],
             ]);
+    }
+
+    public function test_invalid_json_from_openai_stores_failure_message(): void
+    {
+        $this->fakeOpenAiContent('{"likely_reasons": "not an array"}');
+
+        $id = $this->postJson('/api/wizard/submit', $this->validPayload())
+            ->assertStatus(201)
+            ->json('id');
+
+        $this->assertDatabaseHas('submissions', [
+            'public_id' => $id,
+            'analysis'  => Submission::FAILURE_MESSAGE,
+        ]);
+
+        $this->getJson("/api/wizard/submission/{$id}")
+            ->assertOk()
+            ->assertJson([
+                'status'   => 'message',
+                'analysis' => Submission::FAILURE_MESSAGE,
+            ]);
+    }
+
+    public function test_non_json_reply_from_openai_stores_failure_message(): void
+    {
+        $this->fakeOpenAiContent('Sorry, here is some markdown instead.');
+
+        $id = $this->postJson('/api/wizard/submit', $this->validPayload())->json('id');
+
+        $this->getJson("/api/wizard/submission/{$id}")
+            ->assertJson(['status' => 'message', 'analysis' => Submission::FAILURE_MESSAGE]);
+    }
+
+    public function test_old_markdown_analysis_returns_legacy_status(): void
+    {
+        $submission = Submission::create($this->validPayload() + ['analysis' => self::LEGACY_MARKDOWN]);
+
+        $this->getJson("/api/wizard/submission/{$submission->public_id}")
+            ->assertOk()
+            ->assertJson([
+                'status'   => 'legacy',
+                'analysis' => self::LEGACY_MARKDOWN,
+            ]);
+    }
+
+    public function test_daily_limit_message_returns_message_status(): void
+    {
+        $submission = Submission::create($this->validPayload() + ['analysis' => Submission::DAILY_LIMIT_MESSAGE]);
+
+        $this->getJson("/api/wizard/submission/{$submission->public_id}")
+            ->assertJson(['status' => 'message', 'analysis' => Submission::DAILY_LIMIT_MESSAGE]);
+    }
+
+    public function test_context_never_includes_sensitive_fields(): void
+    {
+        $payload = $this->validPayload() + [
+            'notes'              => 'They said my answers were too short.',
+            'salary_discussed'   => 'Yes',
+            'currency'           => 'EUR',
+            'period'             => 'Yearly',
+            'salary_type'        => 'Gross',
+            'amount'             => 55000,
+            'job_description'    => 'We need a backend developer.',
+            'overall_impression' => 'It felt rushed.',
+        ];
+
+        $id = $this->postJson('/api/wizard/submit', $payload)->json('id');
+
+        $response = $this->getJson("/api/wizard/submission/{$id}")->assertOk();
+
+        $this->assertSame(['role', 'stage', 'feedback'], array_keys($response->json('context')));
+
+        $body = $response->getContent();
+        foreach (['55000', 'EUR', 'too short', 'backend developer.', 'felt rushed'] as $sensitive) {
+            $this->assertStringNotContainsString($sensitive, $body);
+        }
+        foreach (['notes', 'amount', 'currency', 'salary', 'cv', 'job_description', 'overall_impression'] as $key) {
+            $this->assertArrayNotHasKey($key, $response->json());
+            $this->assertArrayNotHasKey($key, $response->json('context'));
+        }
     }
 
     public function test_get_submission_by_numeric_id_returns_404(): void

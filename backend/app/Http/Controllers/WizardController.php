@@ -21,32 +21,26 @@ class WizardController extends Controller
         $dailyCalls = Cache::get($dailyKey, 0);
 
         if ($dailyCalls >= 50) {
-            $submission->update(['analysis' => 'Daily analysis limit reached. Please try again tomorrow.']);
+            $submission->update(['analysis' => Submission::DAILY_LIMIT_MESSAGE]);
 
-            return response()->json([
-                'success'  => true,
-                'id'       => $submission->public_id,
-                'analysis' => $submission->analysis,
-            ], 201);
+            return $this->submitResponse($submission);
         }
 
         try {
             $cvFile = $request->file('cv');
             $analysis = $analysisService->analyze($validated, $cvFile);
-            $submission->update(['analysis' => $analysis]);
+            $submission->update([
+                'analysis' => json_encode($analysis, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR),
+            ]);
             Cache::put($dailyKey, $dailyCalls + 1, now()->endOfDay());
         } catch (\Throwable $e) {
             Log::error('OpenAI analysis failed for submission #' . $submission->id, [
                 'error' => $e->getMessage(),
             ]);
-            $submission->update(['analysis' => 'Analysis could not be generated at this time. Please try again later.']);
+            $submission->update(['analysis' => Submission::FAILURE_MESSAGE]);
         }
 
-        return response()->json([
-            'success'  => true,
-            'id'       => $submission->public_id,
-            'analysis' => $submission->analysis,
-        ], 201);
+        return $this->submitResponse($submission);
     }
 
     public function getSubmission($id)
@@ -54,8 +48,18 @@ class WizardController extends Controller
         $submission = Submission::where('public_id', $id)->firstOrFail();
 
         return response()->json([
-            'id'       => $submission->public_id,
-            'analysis' => $submission->analysis,
+            'id' => $submission->public_id,
+            ...$submission->presentAnalysis(),
+            'context' => $submission->publicContext(),
         ], 200);
+    }
+
+    private function submitResponse(Submission $submission)
+    {
+        return response()->json([
+            'success' => true,
+            'id' => $submission->public_id,
+            ...$submission->presentAnalysis(),
+        ], 201);
     }
 }

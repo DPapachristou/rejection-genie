@@ -26,32 +26,40 @@
 
         <!-- File Upload -->
         <div :class="style.formGroup">
-          <label class="block mb-1.5 dense:mb-1 text-[15px] font-medium text-text">
+          <label for="cv-upload" class="block mb-1.5 dense:mb-1 text-[15px] font-medium text-text">
             Upload your CV/Resume (optional)
           </label>
           <input
+            id="cv-upload"
             type="file"
             ref="fileInput"
             class="hidden"
             @change="handleFileChange"
-            accept=".pdf,.doc,.docx"
+            accept="application/pdf,.pdf"
           />
           <button
             @click="fileInput.click()"
             type="button"
+            :aria-invalid="cvError ? 'true' : undefined"
+            :aria-describedby="cvError ? 'cv-error cv-help' : 'cv-help'"
             :class="[
               'w-full px-3.5 py-3 dense:py-2 text-left text-[15px] rounded-control cursor-pointer transition-colors duration-150',
-              'bg-surface-2 border border-dashed border-border hover:border-gold',
-              'focus-visible:outline-none focus-visible:border-gold focus-visible:ring-[3px] focus-visible:ring-gold/20',
+              'bg-surface-2 border border-dashed focus-visible:outline-none focus-visible:ring-[3px]',
+              cvError
+                ? 'border-danger focus-visible:border-danger focus-visible:ring-danger/25'
+                : 'border-border hover:border-gold focus-visible:border-gold focus-visible:ring-gold/20',
               cvFile ? 'text-text' : 'text-muted',
             ]"
           >
             {{ cvFile ? cvFile.name : 'Choose file...' }}
           </button>
-          <p v-if="cvFile" class="mt-2 text-[13px] text-gold">
+          <span v-if="cvError" id="cv-error" role="alert" :class="style.errorMessage">
+            <span>✦</span> {{ cvError }}
+          </span>
+          <p v-else-if="cvFile" class="mt-2 text-[13px] text-gold">
             <span>✦</span> {{ cvFile.name }} selected
           </p>
-          <p class="mt-1.5 text-[13px] text-muted">PDF, DOC, or DOCX — max 5MB</p>
+          <p id="cv-help" class="mt-1.5 text-[13px] text-muted">PDF only, max 5 MB</p>
         </div>
       </div>
 
@@ -82,8 +90,30 @@ const stepData = computed(() => wizardStore.getWizardStepData);
 const fileInput = ref(null)
 const cvFile = computed(() => wizardStore.cvFile)
 
+// Same limits as the backend (SubmitWizardRequest: mimes:pdf, max:5120 KB).
+// `accept` only filters the picker: users can still choose "All files", so check here too.
+const MAX_CV_BYTES = 5 * 1024 * 1024
+const cvError = ref('')
+
+const isPdf = (file) => file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf')
+
 const handleFileChange = (event) => {
   const file = event.target.files[0] || null
+  cvError.value = ''
+
+  if (file && !isPdf(file)) {
+    cvError.value = 'Please upload your CV as a PDF.'
+  } else if (file && file.size > MAX_CV_BYTES) {
+    cvError.value = 'Your CV must be 5 MB or smaller.'
+  }
+
+  if (cvError.value) {
+    // Keep a rejected file out of the submission, and let the same file be picked again later.
+    wizardStore.setCvFile(null)
+    event.target.value = ''
+    return
+  }
+
   wizardStore.setCvFile(file)
 }
 
