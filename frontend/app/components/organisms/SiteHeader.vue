@@ -1,7 +1,7 @@
 <template>
   <header class="border-b border-border">
-    <div class="site-container flex items-center justify-center h-[72px]">
-      <Wordmark to="/" />
+    <div class="site-container flex items-center justify-center h-[60px]">
+      <Wordmark to="/" size="sm" />
     </div>
   </header>
 </template>

@@ -8,18 +8,17 @@ export default defineNuxtConfig({
     head: {
       htmlAttrs: { lang: 'en' },
       title: 'Rejection Genie - Find out why you got rejected',
-      link: [
-        { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
-        { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
-        {
-          rel: 'stylesheet',
-          href: 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@1&display=swap',
-        },
-      ],
     },
   },
   css: ['~/assets/css/main.css'],
-  modules: ['@pinia/nuxt', '@nuxtjs/device'],
+  modules: ['@pinia/nuxt', '@nuxtjs/device', '@nuxt/fonts'],
+  // Self-hosted at build time from Google Fonts, with metric-matched fallback faces.
+  fonts: {
+    families: [
+      { name: 'Inter', provider: 'google', weights: [400, 500, 600, 700], styles: ['normal'] },
+      { name: 'Instrument Serif', provider: 'google', weights: [400], styles: ['italic'] },
+    ],
+  },
   components: { dirs: ['~/components'] },
   vite: {
     plugins: [

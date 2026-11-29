@@ -7,7 +7,7 @@
     <div
       v-for="(step, index) in steps"
       :key="step.id"
-      class="flex items-center gap-3 px-3 py-2.5 rounded-control shrink-0 transition-colors duration-200 mobile:px-1.5 mobile:py-1"
+      class="flex items-center gap-3 px-3 py-2 dense:py-1 rounded-control shrink-0 transition-colors duration-200 mobile:px-1.5 mobile:py-1"
       :class="step.id === currentStep && 'desktop:bg-surface-2'"
       :aria-current="step.id === currentStep ? 'step' : undefined"
     >

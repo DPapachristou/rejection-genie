@@ -4,16 +4,17 @@
       @change="$emit('update:modelValue', $event.target.value)"
       :placeholder="placeholder"
       :value="modelValue"
-      :class="[baseClasses, 'cursor-pointer', modelValue ? 'text-text' : 'text-muted', stateClasses]"
+      :class="[baseClasses, 'h-11 dense:h-10 cursor-pointer', modelValue ? 'text-text' : 'text-muted', stateClasses]"
     >
       <option
       value=""
       disabled
+      hidden
       :selected="!modelValue"
       >
       {{ placeholder }}
       </option>
-      <option v-for="opt in option" :key="opt" :value="opt" class="text-text">
+      <option v-for="opt in option" :key="opt" :value="opt" class="bg-surface-2 text-text">
         {{ opt }}
       </option>
     </select>
@@ -23,7 +24,7 @@
       @input="$emit('update:modelValue', $event.target.value)"
       :placeholder="placeholder"
       :value="modelValue"
-      :class="[baseClasses, 'h-46 resize-y text-text', stateClasses]"
+      :class="[baseClasses, 'h-46 desktop:h-36 dense:h-24 resize-y text-text', stateClasses]"
     ></textarea>
 
     <input
@@ -32,7 +33,7 @@
       :value="modelValue"
       @input="$emit('update:modelValue', $event.target.value)"
       :placeholder="placeholder"
-      :class="[baseClasses, 'text-text', stateClasses]"
+      :class="[baseClasses, 'h-11 dense:h-10 text-text', stateClasses]"
     />
 </template>
 
@@ -62,7 +63,7 @@ const props = defineProps({
 });
 
 const baseClasses = [
-  'block w-full px-3.5 py-3 text-[15px] leading-normal',
+  'block w-full px-3.5 py-2.5 text-[15px] leading-normal',
   'bg-surface-2 placeholder:text-muted',
   'border rounded-control outline-none transition-[border-color,box-shadow] duration-150',
   'focus:ring-[3px]',

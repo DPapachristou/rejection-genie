@@ -49,10 +49,30 @@
 /* The mockup's single breakpoint. */
 @custom-variant mobile (@media (max-width: 860px));
 @custom-variant desktop (@media (min-width: 861px));
+/* Desktop with enough height to lock a page to the viewport (used by the wizard). */
+@custom-variant fit (@media (min-width: 861px) and (min-height: 720px));
+/* Exact opposite of `fit`: the page scrolls normally (mobile, or short desktop windows). */
+@custom-variant flow (@media not all and (min-width: 861px) and (min-height: 720px));
+/* Desktop windows too short for the spacious wizard layout, which therefore needs min-height: 690px.
+   Measured on the production build (1440 and 1920 wide): the tallest step (Hiring Process) needs 681px
+   for every step to fit with Continue visible and no scrolling; rounded up to 690px. Re-measure if the
+   wizard's spacing, header or fields change. */
+@custom-variant dense (@media (min-width: 861px) and (height < 690px));
+/* Desktop windows below the `fit` height (dense, plus the 690–719px band): the wizard is
+   centered with a min-height instead of being locked to the viewport. */
+@custom-variant short (@media (min-width: 861px) and (height < 720px));
 
 @layer base {
   html {
     color-scheme: dark;
+  }
+
+  /* Smooth scrolling for plain in-page anchors. Router navigations set their own behaviour
+     (app/router.options.ts), so page changes still jump instantly. */
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
   }
 
   body {

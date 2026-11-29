@@ -1,5 +1,5 @@
 <template>
-  <section id="how" class="py-24 mobile:py-16 border-t border-border scroll-mt-6">
+  <section id="how" class="py-24 mobile:py-16 border-t border-border scroll-mt-6 mobile:scroll-mt-4">
     <div class="site-container">
       <div class="max-w-[560px] mb-12">
         <span class="eyebrow">How it works</span>
