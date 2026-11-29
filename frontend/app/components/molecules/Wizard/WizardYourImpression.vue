@@ -1,18 +1,18 @@
 <template>
   <div class="w-full">
-    <div class="mb-8">
-      <h3 class="font-cinzel text-[28px] font-bold text-[#e8e0d4] mb-2 tracking-wide">
+    <div class="mb-6">
+      <h3 class="mb-2 text-[clamp(24px,3vw,30px)] font-bold leading-[1.2] tracking-[-0.02em] text-text">
         {{ currentStep }}
       </h3>
-      <p class="text-[15px] text-white/40 font-light leading-relaxed">
+      <p class="text-[15px] text-muted">
         {{ stepData?.description }}
       </p>
     </div>
 
-    <Card glow size="full">
+    <Card class="p-7 mobile:p-5">
       <div class="flex flex-col">
         <div v-for="field in fields" :key="field.id" :class="style.formGroup">
-          <label class="block text-xs font-medium text-white/40 mb-2 tracking-widest uppercase">
+          <label class="block mb-2 text-[15px] font-medium text-text">
             {{ field.label }}
           </label>
           <Input
@@ -24,8 +24,8 @@
         </div>
       </div>
 
-      <div class="flex justify-between items-center mt-3 pt-6 border-t border-[rgba(212,168,83,0.12)]">
-        <Button @click="handlePrevious" is-back-button="true">← Previous</Button>
+      <div class="flex justify-between items-center gap-3 mt-3 pt-6 border-t border-border">
+        <Button @click="handlePrevious" variant="ghost">← Previous</Button>
         <Button @click="handleNext">Summon the Genie</Button>
       </div>
     </Card>

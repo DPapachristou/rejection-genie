@@ -47,27 +47,27 @@ export const useWizardStore = defineStore("wizard", {
     ],
     fields: {
       'Role Context':[
-      { id: 'role', label: 'Role Title:', placeholder: 'Enter Role Title', value: '', type: 'input', required: true },
-      { id: 'industry', label: 'Industry:', placeholder: 'Enter Industry', value: '', type: 'input', required: true },
-      { id: 'country', label: 'Country:', placeholder: 'Select Country', value: '', type: 'dropdown', options: allCountries, required: true },
-      { id: 'experience level', label: 'Experience Level:', placeholder: 'Select Experience Level', options: ['Entry Level', 'Mid Level', 'Senior Level', 'Executive'], value: '', type: 'select', required: true },
+      { id: 'role', label: 'Role title', placeholder: 'e.g. Frontend Developer', value: '', type: 'input', required: true },
+      { id: 'industry', label: 'Industry', placeholder: 'e.g. Fintech', value: '', type: 'input', required: true },
+      { id: 'country', label: 'Country', placeholder: 'Select country', value: '', type: 'dropdown', options: allCountries, required: true },
+      { id: 'experience level', label: 'Experience level', placeholder: 'Select experience level', options: ['Entry Level', 'Mid Level', 'Senior Level', 'Executive'], value: '', type: 'select', required: true },
       ],
       'Hiring Process': [
-      { id: 'stage', label: 'Stage Reached (select):', placeholder: 'Select Stage', options: ['Phone Screening', 'HR Interview', 'Technical test or assessment' , 'Interview with hiring manager / team lead', 'Final interview - Senior Management', 'Offer'], value: '', type: 'dropdown', required: true },
-      { id: 'feedback', label: 'Feedback Received? (select)', placeholder: 'Select Feedback', options: ['Positive', 'Negative', 'Neutral', 'None'], value: '', type: 'dropdown', required: true },
-      { id: 'notes', label: 'If yes what specific feedback?', placeholder: 'Enter any additional notes or comments', value: '', type: 'textarea'}],
+      { id: 'stage', label: 'Stage reached', placeholder: 'Select stage', options: ['Phone Screening', 'HR Interview', 'Technical test or assessment' , 'Interview with hiring manager / team lead', 'Final interview - Senior Management', 'Offer'], value: '', type: 'dropdown', required: true },
+      { id: 'feedback', label: 'Feedback received?', placeholder: 'Select feedback', options: ['Positive', 'Negative', 'Neutral', 'None'], value: '', type: 'dropdown', required: true },
+      { id: 'notes', label: 'If yes, what feedback did you get?', placeholder: 'What did they say? Quote it if you can', value: '', type: 'textarea'}],
       'Salary & Benefits': [
-      { id: 'salary discussed', label: 'Did compensation come up? (yes/no)', placeholder: 'Select Option', options: ['Yes', 'No'], value: '', type: 'dropdown', required: true },
-      { id: 'currency', label: 'Currency:', placeholder: 'e.g. USD, EUR', value: '', type: 'input' },
-      { id: 'period', label: 'Period (Monthly/Yearly): ', placeholder: 'Enter Benefits Offered', options: ['Monthly', 'Yearly'], value: '', type: 'dropdown'},
-      { id: 'salaryType', label: 'Gross / Net:',  placeholder: 'Select Option', options: ['Gross', 'Net'], value: '', type: 'dropdown'},
-      {id: 'amount', label: 'Please enter the requested amount:', placeholder: 'Enter Amount', value: '', type: 'input', validationType: 'number' },
+      { id: 'salary discussed', label: 'Did compensation come up?', placeholder: 'Select yes or no', options: ['Yes', 'No'], value: '', type: 'dropdown', required: true },
+      { id: 'currency', label: 'Currency', placeholder: 'e.g. USD, EUR', value: '', type: 'input' },
+      { id: 'period', label: 'Period', placeholder: 'Select period', options: ['Monthly', 'Yearly'], value: '', type: 'dropdown'},
+      { id: 'salaryType', label: 'Gross / net',  placeholder: 'Select gross or net', options: ['Gross', 'Net'], value: '', type: 'dropdown'},
+      {id: 'amount', label: 'Amount you asked for', placeholder: 'e.g. 2000', value: '', type: 'input', validationType: 'number' },
       ],
       'Job Description': [
-      { id: 'job description', label: 'Share the job ad description here:', placeholder: 'Enter Job Description', value: '', type: 'textarea' },
+      { id: 'job description', label: 'Job description', placeholder: 'Paste the job ad here', value: '', type: 'textarea' },
       ],
       'Your Impression': [
-      { id: 'overall impression', label: 'Share your thoughts and impressions on the hiring process:', placeholder: 'Enter your overall impression of the company and the interview process', value: '', type: 'textarea' },
+      { id: 'overall impression', label: 'Your impressions of the hiring process', placeholder: 'What felt off? Anything they said?', value: '', type: 'textarea' },
       ],
     }
   }),

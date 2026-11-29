@@ -1,7 +1,14 @@
 <template>
-  <div class="bg-brand-gray flex flex-col items-center overflow-hidden">
-    <div class="flex-1 w-full flex flex-col items-center py-4 min-h-0">
+  <div class="flex flex-col min-h-dvh bg-bg text-text">
+    <SiteHeader />
+    <main class="flex-1 w-full py-12 mobile:py-8">
       <slot />
-    </div>
+    </main>
+    <SiteFooter />
   </div>
 </template>
+
+<script setup>
+import SiteHeader from '~/components/organisms/SiteHeader.vue';
+import SiteFooter from '~/components/organisms/SiteFooter.vue';
+</script>
