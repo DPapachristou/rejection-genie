@@ -6,6 +6,7 @@ use App\Models\Submission;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Client\Request;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -331,6 +332,46 @@ class WizardControllerTest extends TestCase
 
         $this->assertDatabaseCount('submissions', 0);
         Http::assertNothingSent();
+    }
+
+    private function dailyLimitKey(): string
+    {
+        return 'openai_calls:' . now()->format('Y-m-d');
+    }
+
+    public function test_51st_attempt_of_the_day_returns_limit_message_without_calling_openai(): void
+    {
+        // 50 attempts already made today (the per-IP throttle stops a test from making them for real).
+        Cache::put($this->dailyLimitKey(), 50, now()->endOfDay());
+
+        $id = $this->postJson('/api/wizard/submit', $this->validPayload())
+            ->assertStatus(201)
+            ->assertJson(['status' => 'message', 'analysis' => Submission::DAILY_LIMIT_MESSAGE])
+            ->json('id');
+
+        $this->assertDatabaseHas('submissions', ['public_id' => $id, 'analysis' => Submission::DAILY_LIMIT_MESSAGE]);
+        Http::assertNothingSent();
+    }
+
+    public function test_failed_openai_call_still_counts_toward_the_daily_limit(): void
+    {
+        Cache::put($this->dailyLimitKey(), 49, now()->endOfDay());
+        $this->fakeOpenAiContent('Sorry, here is some markdown instead.');
+
+        // The 50th attempt calls OpenAI and fails...
+        $this->postJson('/api/wizard/submit', $this->validPayload())
+            ->assertStatus(201)
+            ->assertJson(['status' => 'message', 'analysis' => Submission::FAILURE_MESSAGE]);
+
+        Http::assertSentCount(1);
+        $this->assertSame(50, Cache::get($this->dailyLimitKey()));
+
+        // ...but still used the last slot: the 51st hits the limit without calling OpenAI.
+        $this->postJson('/api/wizard/submit', $this->validPayload())
+            ->assertStatus(201)
+            ->assertJson(['status' => 'message', 'analysis' => Submission::DAILY_LIMIT_MESSAGE]);
+
+        Http::assertSentCount(1);
     }
 
     public function test_sixth_submit_from_same_ip_within_an_hour_returns_429(): void

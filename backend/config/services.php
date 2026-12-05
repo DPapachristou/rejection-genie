@@ -42,6 +42,8 @@ return [
         'max_tokens' => (int) env('OPENAI_MAX_TOKENS', 16000),
         // Sent to reasoning models only (none, low, medium, high, ... depending on the model). Empty = model default.
         'reasoning_effort' => env('OPENAI_REASONING_EFFORT', 'low'),
+        // Max OpenAI calls per day across all users. Every attempt counts, failed ones included.
+        'daily_limit' => (int) env('OPENAI_DAILY_LIMIT', 50),
     ],
 
 ];

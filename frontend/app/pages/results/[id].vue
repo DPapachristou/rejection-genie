@@ -10,4 +10,7 @@
 import Results from '../../components/organisms/Results.vue'
 
 definePageMeta({ layout: 'compact' })
+
+// Results are personal: keep them out of search engines.
+useSeoMeta({ robots: 'noindex, nofollow' })
 </script>
