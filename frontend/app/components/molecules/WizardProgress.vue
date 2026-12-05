@@ -1,8 +1,7 @@
 <template>
   <nav
     aria-label="Wizard steps"
-    class="flex flex-col gap-1 p-3 bg-surface border border-gold-soft rounded-card
-           mobile:flex-row mobile:justify-between mobile:gap-0 mobile:px-2 mobile:py-2.5 mobile:overflow-x-auto"
+    class="flex flex-col gap-1 p-3 bg-surface border border-gold-soft rounded-card mobile:flex-row mobile:justify-between mobile:gap-0 mobile:px-2 mobile:py-2.5 mobile:overflow-x-auto"
   >
     <div
       v-for="(step, index) in steps"
@@ -24,10 +23,7 @@
       </div>
       <span
         class="text-[15px] transition-colors duration-200 mobile:sr-only"
-        :class="[
-          step.id === currentStep && 'text-text font-semibold',
-          step.id !== currentStep && 'text-muted',
-        ]"
+        :class="[step.id === currentStep && 'text-text font-semibold', step.id !== currentStep && 'text-muted']"
       >
         {{ step.id }}
       </span>
@@ -36,15 +32,12 @@
 </template>
 
 <script setup>
-import { useWizardStore } from '~/stores/wizard';
+import { useWizardStore } from "~/stores/wizard";
 
 const wizardStore = useWizardStore();
 const steps = computed(() => wizardStore.steps);
 const currentStep = computed(() => wizardStore.getWizardCurrentStep);
-
-const currentIndex = computed(() =>
-  steps.value.findIndex(s => s.id === currentStep.value)
-);
+const currentIndex = computed(() => steps.value.findIndex((s) => s.id === currentStep.value));
 
 const isCompleted = (index) => index < currentIndex.value;
 </script>

@@ -17,6 +17,6 @@
 </template>
 
 <script setup>
-import Button from '~/components/atoms/Button.vue';
-import Card from '~/components/atoms/Card/Card.vue';
+import Button from "~/components/atoms/Button.vue";
+import Card from "~/components/atoms/Card/Card.vue";
 </script>

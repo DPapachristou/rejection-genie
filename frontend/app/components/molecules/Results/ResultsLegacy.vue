@@ -9,9 +9,9 @@
 </template>
 
 <script setup>
-import { marked } from 'marked';
-import DOMPurify from 'dompurify';
-import Card from '~/components/atoms/Card/Card.vue';
+import { marked } from "marked";
+import DOMPurify from "dompurify";
+import Card from "~/components/atoms/Card/Card.vue";
 
 const props = defineProps({
   markdown: {
@@ -20,6 +20,5 @@ const props = defineProps({
   },
 });
 
-// Rendered on the client only (the results page fetches in onMounted), where DOMPurify has a DOM.
 const html = computed(() => DOMPurify.sanitize(marked(props.markdown)));
 </script>

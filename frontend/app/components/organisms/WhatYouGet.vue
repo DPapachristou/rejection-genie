@@ -9,7 +9,12 @@
       </div>
 
       <div class="grid grid-cols-3 gap-6 mobile:grid-cols-1 mobile:gap-4">
-        <Card v-for="output in outputs" :key="output.title" accent class="p-7">
+        <Card
+          v-for="output in outputs"
+          :key="output.title"
+          accent
+          class="p-7"
+        >
           <h3 class="mb-2 text-lg font-bold">{{ output.title }}</h3>
           <p class="text-muted">{{ output.text }}</p>
         </Card>
@@ -19,20 +24,20 @@
 </template>
 
 <script setup>
-import Card from '~/components/atoms/Card/Card.vue';
+import Card from "~/components/atoms/Card/Card.vue";
 
 const outputs = [
   {
-    title: 'What likely went wrong',
+    title: "What likely went wrong",
     text: "The most probable reasons, based on the stage you reached and the role's requirements.",
   },
   {
-    title: 'What to do next',
-    text: 'Specific actions for your CV, your preparation and your next interviews.',
+    title: "What to do next",
+    text: "Specific actions for your CV, your preparation and your next interviews.",
   },
   {
-    title: 'A reality check',
-    text: 'Rejection is part of the process. A short reminder of what you did well, to keep going.',
+    title: "A reality check",
+    text: "Rejection is part of the process. A short reminder of what you did well, to keep going.",
   },
 ];
 </script>

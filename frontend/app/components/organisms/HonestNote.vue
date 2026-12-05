@@ -5,7 +5,11 @@
         We can't know the exact reason you were rejected. We can show you the most likely ones.
       </blockquote>
       <ul class="grid gap-[18px]">
-        <li v-for="item in items" :key="item.title" class="pl-[18px] border-l-2 border-gold">
+        <li
+          v-for="item in items"
+          :key="item.title"
+          class="pl-[18px] border-l-2 border-gold"
+        >
           <strong class="block">{{ item.title }}</strong>
           <span class="text-muted">{{ item.text }}</span>
         </li>
@@ -16,8 +20,8 @@
 
 <script setup>
 const items = [
-  { title: 'No account needed', text: 'Fill in the steps and get your answer straight away.' },
-  { title: 'Your CV is not stored', text: "It's only used to generate your analysis." },
-  { title: 'Private results', text: 'Each analysis has its own private link.' },
+  { title: "No account needed", text: "Fill in the steps and get your answer straight away." },
+  { title: "Your CV is not stored", text: "It's only used to generate your analysis." },
+  { title: "Private results", text: "Each analysis has its own private link." },
 ];
 </script>

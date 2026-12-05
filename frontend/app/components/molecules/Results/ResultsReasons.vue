@@ -1,8 +1,16 @@
 <template>
   <section aria-labelledby="results-reasons">
-    <h2 id="results-reasons" class="mb-4 text-xl font-bold">What likely went wrong</h2>
+    <h2
+      id="results-reasons"
+      class="mb-4 text-xl font-bold"
+    >
+      What likely went wrong
+    </h2>
     <ol class="grid gap-4">
-      <li v-for="(reason, index) in reasons" :key="index">
+      <li
+        v-for="(reason, index) in reasons"
+        :key="index"
+      >
         <!-- Desktop: the explanation sits under the title, indented past the number.
              Mobile: it spans the full card width, so narrow screens don't lose a column to the circle. -->
         <Card class="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 p-6 mobile:p-5">
@@ -23,10 +31,9 @@
 </template>
 
 <script setup>
-import Card from '~/components/atoms/Card/Card.vue';
+import Card from "~/components/atoms/Card/Card.vue";
 
 defineProps({
-  // [{ title, explanation }]
   reasons: {
     type: Array,
     required: true,

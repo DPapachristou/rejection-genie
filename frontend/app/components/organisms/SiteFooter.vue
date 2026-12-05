@@ -11,10 +11,9 @@
 </template>
 
 <script setup>
-import Wordmark from '~/components/atoms/Wordmark.vue';
+import Wordmark from "~/components/atoms/Wordmark.vue";
 
 defineProps({
-  // Less vertical padding and a smaller wordmark, for short single-card pages.
   compact: {
     type: Boolean,
     default: false,
