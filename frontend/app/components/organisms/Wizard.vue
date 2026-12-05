@@ -4,7 +4,8 @@
     class="grid grid-cols-[240px_minmax(0,1fr)] gap-12 items-start short:items-center mobile:grid-cols-1 mobile:gap-6 fit:h-full fit:grid-rows-[minmax(0,1fr)] fit:items-center"
   >
     <WizardProgress
-      class="self-start desktop:sticky desktop:top-6 fit:self-center short:self-center"
+      class="self-start fit:self-center short:self-center"
+      :class="style.progress"
       :steps="steps"
       :current-step-id="currentStep.id"
     />
@@ -30,6 +31,8 @@ import WizardSkeleton from "~/components/molecules/Wizard/WizardSkeleton.vue";
 import { useWizardConfig } from "~/composables/useWizardConfig";
 import { useWizardStore } from "~/stores/wizard";
 import { useWizard } from "~/composables/useWizard";
+
+import style from "./Wizard.module.scss";
 
 await useWizardConfig();
 

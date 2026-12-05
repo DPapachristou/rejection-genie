@@ -2,7 +2,8 @@
   <section aria-labelledby="results-next-steps">
     <h2
       id="results-next-steps"
-      class="mb-4 text-xl font-bold"
+      class="mb-4"
+      :class="style.title"
     >
       What you can do next
     </h2>
@@ -11,10 +12,21 @@
         <li
           v-for="(step, index) in steps"
           :key="index"
-          class="pl-[18px] border-l-2 border-gold"
+          class="pl-[18px]"
+          :class="style.step"
         >
-          <strong class="block font-semibold break-words">{{ step.action }}</strong>
-          <span class="block mt-1 text-[15px] text-muted break-words">{{ step.why }}</span>
+          <strong
+            class="block"
+            :class="style.action"
+          >
+            {{ step.action }}
+          </strong>
+          <span
+            class="block mt-1"
+            :class="style.why"
+          >
+            {{ step.why }}
+          </span>
         </li>
       </ul>
     </Card>
@@ -23,6 +35,8 @@
 
 <script setup>
 import Card from "~/components/atoms/Card/Card.vue";
+
+import style from "./ResultsNextSteps.module.scss";
 
 defineProps({
   steps: {

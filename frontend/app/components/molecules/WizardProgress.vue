@@ -1,25 +1,23 @@
 <template>
   <nav
     aria-label="Wizard steps"
-    class="flex flex-col gap-1 p-3 bg-surface border border-gold-soft rounded-card mobile:flex-row mobile:justify-between mobile:gap-0 mobile:px-2 mobile:py-2.5 mobile:overflow-x-auto"
+    class="flex flex-col gap-1 p-3 mobile:flex-row mobile:justify-between mobile:gap-0 mobile:px-2 mobile:py-2.5"
+    :class="style.nav"
   >
     <div
       v-for="step in steps"
       :key="step.id"
-      class="flex items-center gap-3 px-3 py-2 dense:py-1 rounded-control shrink-0 transition-colors duration-200 mobile:px-1.5 mobile:py-1"
-      :class="ITEM_CLASSES[step.status]"
+      class="flex items-center gap-3 px-3 py-2 dense:py-1 shrink-0 mobile:px-1.5 mobile:py-1"
+      :class="[style.item, STATUS_CLASSES[step.status]]"
       :aria-current="ARIA_CURRENT[step.status]"
     >
       <div
-        class="grid place-items-center w-9 h-9 shrink-0 rounded-full border-[1.5px] text-[15px] font-semibold transition-colors duration-200"
-        :class="MARKER_CLASSES[step.status]"
+        class="grid place-items-center w-9 h-9 shrink-0"
+        :class="style.marker"
       >
         <span>{{ step.marker }}</span>
       </div>
-      <span
-        class="text-[15px] transition-colors duration-200 mobile:sr-only"
-        :class="LABEL_CLASSES[step.status]"
-      >
+      <span :class="style.label">
         {{ step.title }}
       </span>
     </div>
@@ -27,6 +25,8 @@
 </template>
 
 <script setup>
+import style from "./WizardProgress.module.scss";
+
 const props = defineProps({
   // The steps from the wizard config: [{ id, title, ... }].
   steps: {
@@ -39,14 +39,9 @@ const props = defineProps({
   },
 });
 
-const ITEM_CLASSES = { done: "", current: "desktop:bg-surface-2", upcoming: "" };
+// The marker and label colours follow the status class on the step (see the module).
+const STATUS_CLASSES = { done: style.done, current: style.current, upcoming: style.upcoming };
 const ARIA_CURRENT = { done: undefined, current: "step", upcoming: undefined };
-const MARKER_CLASSES = {
-  done: "border-gold text-gold",
-  current: "border-gold bg-gold text-on-gold",
-  upcoming: "border-border text-muted",
-};
-const LABEL_CLASSES = { done: "text-muted", current: "text-text font-semibold", upcoming: "text-muted" };
 
 // No (or an unknown) current step id means the first step.
 const currentStepIndex = computed(() =>

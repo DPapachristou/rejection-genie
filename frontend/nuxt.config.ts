@@ -1,4 +1,13 @@
+import { readFileSync } from "node:fs";
 import tailwindcss from "@tailwindcss/vite";
+
+// The breakpoints are defined once, as the @custom-variant rules in main.css (used by templates as
+// mobile:, desktop:, …). SCSS modules get the same media queries through the `media` mixin in
+// app/assets/scss/_media.scss, filled here from those rules.
+const mainCss = readFileSync(new URL("./app/assets/css/main.css", import.meta.url), "utf8");
+const breakpoints = [...mainCss.matchAll(/@custom-variant\s+([\w-]+)\s+\(@media\s+(.+)\);/g)]
+  .map(([, name, query]) => `${name}: "${query}"`)
+  .join(", ");
 
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
@@ -24,6 +33,13 @@ export default defineNuxtConfig({
     plugins: [
       tailwindcss(),
     ],
+    css: {
+      preprocessorOptions: {
+        scss: {
+          additionalData: `@use "~/assets/scss/media" as * with ($queries: (${breakpoints}));\n`,
+        },
+      },
+    },
   },
   runtimeConfig: {
     public: {

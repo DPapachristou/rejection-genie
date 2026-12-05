@@ -1,0 +1,48 @@
+.control {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  outline: none;
+  background-color: var(--surface-2);
+  font-size: var(--font-size-md);
+  line-height: 1.5;
+  color: var(--text);
+  transition-property: border-color, box-shadow;
+  transition-timing-function: var(--ease-standard);
+  transition-duration: var(--duration-fast);
+
+  &::placeholder {
+    color: var(--muted);
+  }
+
+  &:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px var(--gold-ring);
+  }
+}
+
+.error {
+  border-color: var(--danger);
+
+  &:focus {
+    border-color: var(--danger);
+    box-shadow: 0 0 0 3px var(--danger-ring);
+  }
+}
+
+.select {
+  cursor: pointer;
+}
+
+// A select without a value shows its placeholder option.
+.empty {
+  color: var(--muted);
+}
+
+.option {
+  background-color: var(--surface-2);
+  color: var(--text);
+}
+
+.textarea {
+  resize: vertical;
+}

@@ -1,16 +1,18 @@
 <template>
   <component
-    :is="to ? NuxtLink : 'span'"
-    :to="to || undefined"
-    :class="['font-bold tracking-[-0.01em]', size === 'sm' ? 'text-lg' : 'text-[22px]']"
+    :is="tag"
+    :to="linkTo"
+    :class="[style.wordmark, sizeClasses[size]]"
   >
-    <em class="font-serif font-normal text-[1.15em]">Rejection</em>
+    <em :class="style.accent">Rejection</em>
     Genie.
   </component>
 </template>
 
 <script setup>
-defineProps({
+import style from "./Wordmark.module.scss";
+
+const props = defineProps({
   to: {
     type: String,
     default: null,
@@ -23,4 +25,9 @@ defineProps({
 });
 
 const NuxtLink = resolveComponent("NuxtLink");
+
+const sizeClasses = { sm: style.sm, md: style.md };
+
+const tag = computed(() => (props.to ? NuxtLink : "span"));
+const linkTo = computed(() => props.to || undefined);
 </script>

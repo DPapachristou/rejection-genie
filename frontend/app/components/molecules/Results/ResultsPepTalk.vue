@@ -1,12 +1,15 @@
 <template>
   <blockquote
-    class="pt-10 border-t border-border font-serif italic text-[clamp(24px,3vw,32px)] leading-[1.3] break-words"
+    class="pt-10"
+    :class="style.quote"
   >
     {{ text }}
   </blockquote>
 </template>
 
 <script setup>
+import style from "./ResultsPepTalk.module.scss";
+
 defineProps({
   text: {
     type: String,

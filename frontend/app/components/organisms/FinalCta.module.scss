@@ -1,0 +1,14 @@
+.section {
+  border-top: 1px solid var(--border);
+}
+
+.title {
+  font-size: var(--font-size-cta);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.text {
+  color: var(--muted);
+}

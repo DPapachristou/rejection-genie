@@ -1,14 +1,16 @@
 <template>
   <component
     :is="as"
-    :class="['bg-surface border border-gold-soft rounded-card', accent && 'border-t-[3px] border-t-gold']"
+    :class="classes"
   >
     <slot />
   </component>
 </template>
 
 <script setup>
-defineProps({
+import style from "./Card.module.scss";
+
+const props = defineProps({
   as: {
     type: String,
     default: "div",
@@ -18,4 +20,6 @@ defineProps({
     default: false,
   },
 });
+
+const classes = computed(() => [style.card, props.accent && style.accent]);
 </script>

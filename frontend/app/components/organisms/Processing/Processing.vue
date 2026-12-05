@@ -1,18 +1,28 @@
 <template>
   <div class="site-container py-12 mobile:py-8">
     <Card
-      class="w-full max-w-[560px] mx-auto px-10 py-12 text-center mobile:px-6 mobile:py-10"
+      class="w-full max-w-[560px] mx-auto px-10 py-12 mobile:px-6 mobile:py-10"
+      :class="style.card"
       role="status"
       aria-live="polite"
     >
       <div
+        class="w-10 h-10 mx-auto"
         :class="style.spinner"
         aria-hidden="true"
       ></div>
-      <h1 class="mt-8 text-[clamp(24px,3vw,30px)] font-bold leading-[1.2] tracking-[-0.02em]">
-        Analyzing your rejection&hellip;
+      <h1
+        class="mt-8"
+        :class="style.title"
+      >
+        Analyzing your rejection…
       </h1>
-      <p class="mt-3 text-muted">This can take up to a minute. Please keep this page open.</p>
+      <p
+        class="mt-3"
+        :class="style.text"
+      >
+        This can take up to a minute. Please keep this page open.
+      </p>
     </Card>
   </div>
 </template>

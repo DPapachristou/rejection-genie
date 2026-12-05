@@ -1,0 +1,26 @@
+// Media queries for SCSS modules, available in every SCSS file without a @use.
+// The breakpoints are defined once, as the @custom-variant rules in app/assets/css/main.css:
+// nuxt.config.ts reads them and fills $queries, so `@include media(mobile)` here and `mobile:`
+// in a template always match the same widths.
+@use "sass:map";
+
+$queries: () !default;
+
+@mixin media($name) {
+  @if not map.has-key($queries, $name) {
+    @error "Unknown breakpoint `#{$name}`: add it as a @custom-variant in main.css.";
+  }
+
+  @media #{map.get($queries, $name)} {
+    @content;
+  }
+}
+
+// Like Tailwind's `hover:` variant: only on devices that can hover, so taps don't leave a hover state.
+@mixin hover {
+  @media (hover: hover) {
+    &:hover {
+      @content;
+    }
+  }
+}

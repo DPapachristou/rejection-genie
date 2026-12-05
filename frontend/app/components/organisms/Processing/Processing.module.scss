@@ -1,12 +1,24 @@
+.card {
+  text-align: center;
+}
+
 // Gold ring spinner: a muted track with one gold segment.
 .spinner {
-  width: 40px;
-  height: 40px;
-  margin-inline: auto;
   border: 3px solid var(--border);
   border-top-color: var(--gold);
   border-radius: 50%;
   animation: spin 0.9s linear infinite;
+}
+
+.title {
+  font-size: var(--font-size-card-title);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.text {
+  color: var(--muted);
 }
 
 @keyframes spin {

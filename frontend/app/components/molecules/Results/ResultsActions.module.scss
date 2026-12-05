@@ -1,0 +1,6 @@
+@use "~/assets/scss/mixins" as *;
+
+// Announces "Copied" / "Couldn't copy" to screen readers.
+.status {
+  @include sr-only;
+}

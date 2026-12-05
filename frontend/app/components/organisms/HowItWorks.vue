@@ -1,12 +1,16 @@
 <template>
   <section
     id="how"
-    class="py-24 mobile:py-16 border-t border-border scroll-mt-6 mobile:scroll-mt-4"
+    class="py-24 mobile:py-16"
+    :class="style.section"
   >
     <div class="site-container">
       <div class="max-w-[560px] mb-12">
-        <span class="eyebrow">How it works</span>
-        <h2 class="mt-2.5 text-[clamp(28px,4vw,38px)] font-bold leading-[1.2] tracking-[-0.02em]">
+        <span :class="style.eyebrow">How it works</span>
+        <h2
+          class="mt-2.5"
+          :class="style.title"
+        >
           From silence to clear answers in three steps
         </h2>
       </div>
@@ -18,12 +22,18 @@
           class="p-7"
         >
           <div
-            class="grid place-items-center w-9 h-9 mb-5 border-[1.5px] border-gold rounded-full text-gold text-[15px] font-semibold"
+            class="grid place-items-center w-9 h-9 mb-5"
+            :class="style.number"
           >
             {{ index + 1 }}
           </div>
-          <h3 class="mb-2 text-lg font-bold">{{ step.title }}</h3>
-          <p class="text-muted">{{ step.text }}</p>
+          <h3
+            class="mb-2"
+            :class="style.cardTitle"
+          >
+            {{ step.title }}
+          </h3>
+          <p :class="style.text">{{ step.text }}</p>
         </Card>
       </div>
     </div>
@@ -32,6 +42,8 @@
 
 <script setup>
 import Card from "~/components/atoms/Card/Card.vue";
+
+import style from "./HowItWorks.module.scss";
 
 const steps = [
   {

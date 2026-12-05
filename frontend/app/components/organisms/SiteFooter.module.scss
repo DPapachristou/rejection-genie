@@ -1,0 +1,16 @@
+.footer {
+  border-top: 1px solid var(--border);
+}
+
+.row {
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-sm);
+
+  @include media(mobile) {
+    text-align: center;
+  }
+}
+
+.copyright {
+  color: var(--muted);
+}

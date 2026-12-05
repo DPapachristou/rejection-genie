@@ -1,0 +1,78 @@
+@use "~/assets/scss/mixins" as *;
+
+.nav {
+  border: 1px solid var(--gold-soft);
+  border-radius: var(--radius);
+  background-color: var(--surface);
+
+  @include media(mobile) {
+    overflow-x: auto;
+  }
+}
+
+.item,
+.marker,
+.label {
+  transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke;
+  transition-timing-function: var(--ease-standard);
+  transition-duration: var(--duration-base);
+}
+
+.item {
+  border-radius: var(--radius-control);
+}
+
+.marker {
+  border: 1.5px solid;
+  border-radius: var(--radius-pill);
+  font-size: var(--font-size-md);
+  font-weight: 600;
+}
+
+.label {
+  font-size: var(--font-size-md);
+
+  @include media(mobile) {
+    @include sr-only;
+  }
+}
+
+// Step statuses, set on .item.
+.done {
+  .marker {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  .label {
+    color: var(--muted);
+  }
+}
+
+.current {
+  @include media(desktop) {
+    background-color: var(--surface-2);
+  }
+
+  .marker {
+    border-color: var(--gold);
+    background-color: var(--gold);
+    color: var(--on-gold);
+  }
+
+  .label {
+    font-weight: 600;
+    color: var(--text);
+  }
+}
+
+.upcoming {
+  .marker {
+    border-color: var(--border);
+    color: var(--muted);
+  }
+
+  .label {
+    color: var(--muted);
+  }
+}

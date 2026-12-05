@@ -2,30 +2,35 @@
   <div class="w-full flex flex-col fit:max-h-full fit:min-h-0">
     <div class="mb-6 shrink-0 desktop:mb-4 dense:mb-3">
       <h3
-        class="mb-1 text-[clamp(22px,2.2vw,26px)] font-bold leading-[1.2] tracking-[-0.02em] text-text desktop:mb-2 desktop:text-[clamp(24px,3vw,30px)] dense:mb-1 dense:text-[clamp(22px,2.2vw,26px)]"
+        class="mb-1 desktop:mb-2 dense:mb-1"
+        :class="style.title"
       >
         {{ step.title }}
       </h3>
-      <p class="text-sm text-muted desktop:text-[15px] dense:text-sm">
+      <p :class="style.description">
         {{ step.description }}
       </p>
     </div>
 
     <Card class="flex flex-col p-7 mobile:p-5 desktop:p-5 dense:p-4 fit:min-h-0">
       <div
-        class="flex flex-col fit:min-h-0 fit:overflow-y-auto fit:-m-1 fit:p-1 dense:[--field-gap:8px] desktop:grid desktop:grid-cols-6 desktop:gap-x-4 desktop:items-start desktop:content-start"
+        class="flex flex-col fit:min-h-0 fit:-m-1 fit:p-1 desktop:grid desktop:grid-cols-6 desktop:gap-x-4 desktop:items-start desktop:content-start"
+        :class="style.fields"
       >
         <div
           v-for="field in fields"
           :key="field.name"
-          :class="[style.formGroup, 'min-w-0', field.widthClass]"
+          :class="[fieldStyle.formGroup, 'min-w-0 mb-3 dense:mb-2', field.widthClass]"
         >
           <WizardFileInput
             v-if="field.isFile"
             :field="field"
           />
           <template v-else>
-            <label class="block mb-1.5 dense:mb-1 text-[15px] font-medium text-text">
+            <label
+              class="block mb-1.5 dense:mb-1"
+              :class="fieldStyle.label"
+            >
               {{ field.label }}
             </label>
             <Input
@@ -38,7 +43,8 @@
             />
             <span
               v-if="field.error"
-              :class="style.errorMessage"
+              class="flex items-center gap-1 mt-1.5"
+              :class="fieldStyle.errorMessage"
             >
               <span>✦</span>
               {{ field.error }}
@@ -48,7 +54,8 @@
       </div>
 
       <div
-        class="flex justify-between items-center gap-3 shrink-0 mt-3 pt-6 desktop:mt-1 desktop:pt-4 border-t border-border flow:sticky flow:bottom-0 flow:z-10 flow:bg-surface flow:-mx-5 flow:px-5 flow:-mb-5 flow:pb-[max(1.25rem,env(safe-area-inset-bottom))] flow:rounded-b-[calc(var(--radius-card)-1px)] dense:-mx-4 dense:px-4 dense:-mb-4 dense:pb-4 dense:pt-3"
+        class="flex justify-between items-center gap-3 shrink-0 mt-3 pt-6 desktop:mt-1 desktop:pt-4 flow:-mx-5 flow:px-5 flow:-mb-5 flow:pb-[max(1.25rem,env(safe-area-inset-bottom))] dense:-mx-4 dense:px-4 dense:-mb-4 dense:pb-4 dense:pt-3"
+        :class="style.actions"
       >
         <div v-if="isFirstStep"></div>
         <Button
@@ -72,7 +79,8 @@ import WizardFileInput from "~/components/molecules/Wizard/WizardFileInput.vue";
 import { useWizardStore } from "~/stores/wizard";
 import { applyFieldEffects, clearsErrorsOnInput, validateField } from "~/utils/wizardFields";
 
-import style from "./Wizard.module.scss";
+import style from "./WizardStep.module.scss";
+import fieldStyle from "./Wizard.module.scss";
 
 const props = defineProps({
   // The current step from the wizard config: { id, title, description, fields }.

@@ -1,8 +1,11 @@
 <template>
   <header>
-    <span class="eyebrow">Your analysis</span>
-    <h1 class="mt-3 text-[clamp(30px,4.5vw,44px)] font-bold leading-[1.15] tracking-[-0.02em] break-words">
-      {{ context?.role || "Your rejection, explained" }}
+    <span :class="style.eyebrow">Your analysis</span>
+    <h1
+      class="mt-3"
+      :class="style.title"
+    >
+      {{ title }}
     </h1>
     <ul
       v-if="tags.length"
@@ -12,7 +15,8 @@
       <li
         v-for="tag in tags"
         :key="tag"
-        class="px-2.5 py-1 border border-border rounded-full text-[13px] text-muted"
+        class="px-2.5 py-1"
+        :class="style.tag"
       >
         {{ tag }}
       </li>
@@ -21,12 +25,16 @@
 </template>
 
 <script setup>
+import style from "./ResultsHeader.module.scss";
+
 const props = defineProps({
   context: {
     type: Object,
     default: null,
   },
 });
+
+const title = computed(() => props.context?.role || "Your rejection, explained");
 
 const feedbackLabel = (feedback) => (feedback === "None" ? "No feedback" : `${feedback} feedback`);
 

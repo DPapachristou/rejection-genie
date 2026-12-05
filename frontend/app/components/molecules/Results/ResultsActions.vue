@@ -15,11 +15,11 @@
       {{ copyLabel }}
     </Button>
     <span
-      class="sr-only"
+      :class="style.status"
       role="status"
       aria-live="polite"
     >
-      {{ copyState === "idle" ? "" : copyLabel }}
+      {{ statusMessage }}
     </span>
   </div>
 </template>
@@ -27,6 +27,8 @@
 <script setup>
 import Button from "~/components/atoms/Button.vue";
 import { useWizardStore } from "~/stores/wizard";
+
+import style from "./ResultsActions.module.scss";
 
 defineProps({
   showCopyLink: {
@@ -46,6 +48,8 @@ const startNewAnalysis = () => {
 
 const copyState = ref("idle"); // 'idle' | 'copied' | 'failed'
 const copyLabel = computed(() => ({ idle: "Copy link", copied: "Copied", failed: "Couldn't copy" })[copyState.value]);
+// Read by screen readers only after a copy attempt.
+const statusMessage = computed(() => (copyState.value === "idle" ? "" : copyLabel.value));
 
 let resetTimer = null;
 

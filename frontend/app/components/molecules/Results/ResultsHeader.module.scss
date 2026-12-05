@@ -1,0 +1,17 @@
+@use "~/assets/scss/mixins" as *;
+
+.eyebrow {
+  @include eyebrow;
+}
+
+.title {
+  font-size: var(--font-size-page-title);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  overflow-wrap: break-word;
+}
+
+.tag {
+  @include tag;
+}
