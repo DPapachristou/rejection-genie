@@ -1,6 +1,6 @@
 <template>
   <select
-    v-if="type === 'dropdown' || type === 'select'"
+    v-if="type === 'select'"
     @change="$emit('update:modelValue', $event.target.value)"
     :placeholder="placeholder"
     :value="modelValue"
@@ -15,12 +15,12 @@
       {{ placeholder }}
     </option>
     <option
-      v-for="opt in option"
-      :key="opt"
-      :value="opt"
+      v-for="opt in options"
+      :key="opt.value"
+      :value="opt.value"
       class="bg-surface-2 text-text"
     >
-      {{ opt }}
+      {{ opt.label }}
     </option>
   </select>
 
@@ -34,7 +34,7 @@
 
   <input
     v-else
-    :type="type"
+    :type="inputType"
     :placeholder="placeholder"
     :value="modelValue"
     :class="[baseClasses, 'h-11 dense:h-10 text-text', stateClasses]"
@@ -52,7 +52,8 @@ const props = defineProps({
     type: String,
     default: "text",
   },
-  option: {
+  // [{ value, label }]
+  options: {
     type: Array,
     default: () => [],
   },
@@ -73,7 +74,10 @@ const baseClasses = [
   "focus:ring-[3px]",
 ];
 
-const textStyle = computed(() => (modelValue ? "text-text" : "text-muted"));
+// Numbers are validated by the wizard, so they use a plain text input (no browser spinner).
+const inputType = computed(() => (props.type === "number" ? "text" : props.type));
+
+const textStyle = computed(() => (props.modelValue ? "text-text" : "text-muted"));
 
 const stateClasses = computed(() =>
   props.error

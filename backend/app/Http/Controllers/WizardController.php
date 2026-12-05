@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Log;
 use App\Http\Requests\SubmitWizardRequest;
 use App\Models\Submission;
 use App\Services\RejectionAnalysisService;
+use App\Services\WizardConfigService;
 
 class WizardController extends Controller
 {
@@ -42,6 +43,14 @@ class WizardController extends Controller
         }
 
         return $this->submitResponse($submission);
+    }
+
+    public function config(WizardConfigService $wizard)
+    {
+        // Changes only on deploy; short enough that an old config doesn't outlive a deploy for long.
+        return response()
+            ->json($wizard->toArray())
+            ->header('Cache-Control', 'public, max-age=300');
     }
 
     public function getSubmission($id)

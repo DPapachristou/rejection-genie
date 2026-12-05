@@ -2,8 +2,10 @@
 
 namespace App\Http\Requests;
 
+use App\Services\WizardConfigService;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class SubmitWizardRequest extends FormRequest
 {
@@ -16,30 +18,27 @@ class SubmitWizardRequest extends FormRequest
     }
 
     /**
-     * Get the validation rules that apply to the request.
+     * Built from the wizard fields in config/wizard.php.
      *
      * @return array<string, ValidationRule|array<mixed>|string>
      */
-    public function rules(): array
+    public function rules(WizardConfigService $wizard): array
     {
-        return [
-            'role'               => 'required|string|max:255',
-            'industry'           => 'required|string|max:255',
-            'country'            => 'required|string|max:255',
-            'experience_level'   => 'required|in:Entry Level,Mid Level,Senior Level,Executive',
-            'stage'              => 'required|string|max:255',
-            'feedback'           => 'required|in:Positive,Negative,Neutral,None',
-            'notes'              => 'nullable|string|max:5000',
-            'salary_discussed'   => 'required|in:Yes,No',
-            'currency'           => 'nullable|string|max:10',
-            'period'             => 'nullable|in:Monthly,Yearly',
-            'salary_type'        => 'nullable|in:Gross,Net',
-            'amount'             => 'nullable|numeric|min:0',
-            'job_description'    => 'nullable|string|max:10000',
-            'overall_impression' => 'nullable|string|max:5000',
-            // PDF only: Chat Completions accepts only PDF files as file inputs.
-            'cv'                 => 'nullable|file|mimes:pdf|max:5120',
-        ];
+        $rules = [];
+
+        foreach ($wizard->fields() as $field) {
+            $rules[$field['name']] = [
+                $field['required'] ? 'required' : 'nullable',
+                ...match ($field['type']) {
+                    'text', 'textarea' => ['string', 'max:' . $field['max_length']],
+                    'number' => ['numeric', 'min:' . $field['min']],
+                    'select' => [Rule::in($wizard->optionValues($field['options']))],
+                    'file' => ['file', 'mimes:' . $this->extensions($field['accept']), 'max:' . $field['max_kb']],
+                },
+            ];
+        }
+
+        return $rules;
     }
 
     /**
@@ -52,5 +51,15 @@ class SubmitWizardRequest extends FormRequest
             'cv.mimes' => 'Please upload your CV as a PDF.',
             'cv.max'   => 'Your CV must be 5 MB or smaller.',
         ];
+    }
+
+    /**
+     * The file extensions in an `accept` attribute, e.g. "application/pdf,.pdf" -> "pdf".
+     */
+    private function extensions(string $accept): string
+    {
+        $extensions = array_filter(array_map('trim', explode(',', $accept)), fn (string $type) => str_starts_with($type, '.'));
+
+        return implode(',', array_map(fn (string $extension) => ltrim($extension, '.'), $extensions));
     }
 }

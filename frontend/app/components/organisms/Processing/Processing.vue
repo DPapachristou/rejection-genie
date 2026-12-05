@@ -27,21 +27,21 @@ const router = useRouter();
 const wizardStore = useWizardStore();
 
 // If navigated here without a pending submission, redirect home
-if (!wizardStore.submissionStatus || wizardStore.submissionStatus === "done") {
+if (!wizardStore.getSubmissionStatus || wizardStore.getSubmissionStatus === "done") {
   router.replace("/");
 }
 
 watch(
-  () => wizardStore.submissionStatus,
+  () => wizardStore.getSubmissionStatus,
   (status) => {
     if (status === "done") {
-      const resultId = wizardStore.submissionResult.id;
+      const resultId = wizardStore.getSubmissionResult.id;
 
       wizardStore.$reset();
 
       router.push(`/results/${resultId}`);
     } else if (status === "error") {
-      const isRateLimited = wizardStore.submissionError?.status === 429;
+      const isRateLimited = wizardStore.getSubmissionError?.status === 429;
 
       wizardStore.$reset();
 
