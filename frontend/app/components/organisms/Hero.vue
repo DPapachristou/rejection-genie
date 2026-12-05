@@ -12,7 +12,7 @@
         </p>
         <div class="flex flex-wrap gap-3 mt-9">
           <Button to="/wizard">Get your answer &rarr;</Button>
-          <Button to="#how" variant="ghost">How it works</Button>
+          <Button href="#how" variant="ghost" @click="scrollToHow">How it works</Button>
         </div>
         <p class="mt-5 text-sm text-muted">No account needed. 5 short steps.</p>
       </div>
@@ -55,7 +55,25 @@
 import Button from '~/components/atoms/Button.vue';
 import Card from '~/components/atoms/Card/Card.vue';
 
-const tags = ['Frontend Developer', 'Technical interview', 'No feedback'];
+// A plain link to #how, so it still works without JS. With JS, scroll there ourselves: smoothly,
+// unless the user prefers reduced motion. The section's scroll-mt-* sets where it stops.
+const scrollToHow = (event) => {
+  // Leave modified clicks (new tab, new window...) to the browser.
+  if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+    return;
+  }
+
+  const target = document.getElementById('how');
+  if (!target) {
+    return;
+  }
+
+  event.preventDefault();
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
+};
+
+const tags =['Frontend Developer', 'Technical interview', 'No feedback'];
 
 const nextSteps = [
   'Add one project with typed components and unit tests.',

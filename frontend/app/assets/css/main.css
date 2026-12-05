@@ -67,14 +67,6 @@
     color-scheme: dark;
   }
 
-  /* Smooth scrolling for plain in-page anchors. Router navigations set their own behaviour
-     (app/router.options.ts), so page changes still jump instantly. */
-  @media (prefers-reduced-motion: no-preference) {
-    html {
-      scroll-behavior: smooth;
-    }
-  }
-
   body {
     font-size: 16px;
     line-height: 1.6;

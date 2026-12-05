@@ -6,6 +6,14 @@
   >
     <slot />
   </NuxtLink>
+  <a
+    v-else-if="href"
+    :href="href"
+    :class="classes"
+    @click="emit('click', $event)"
+  >
+    <slot />
+  </a>
   <button
     v-else
     :type="type"
@@ -32,6 +40,12 @@ const props = defineProps({
   // When set, renders a NuxtLink instead of a <button>.
   to: {
     type: [String, Object],
+    default: null,
+  },
+  // When set (and `to` is not), renders a plain <a>, e.g. for in-page anchors like "#how"
+  // that the router shouldn't handle. Its click is emitted so the caller can enhance it.
+  href: {
+    type: String,
     default: null,
   },
   type: {

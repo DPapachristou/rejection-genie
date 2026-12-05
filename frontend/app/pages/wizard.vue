@@ -7,5 +7,5 @@
 <script setup>
 import Wizard from '~/components/organisms/Wizard.vue';
 
-definePageMeta({ layout: 'wizard' });
+definePageMeta({ footer: false, fitViewport: true });
 </script>
