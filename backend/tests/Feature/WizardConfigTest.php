@@ -163,13 +163,23 @@ class WizardConfigTest extends TestCase
         $this->assertSame(config('wizard'), eval('return ' . var_export(config('wizard'), true) . ';'));
     }
 
-    public function test_config_is_cacheable_and_throttled(): void
+    public function test_config_is_cacheable(): void
     {
         $response = $this->getJson('/api/wizard/config');
 
         $response->assertOk();
         $this->assertStringContainsString('public', $response->headers->get('Cache-Control'));
         $this->assertStringContainsString('max-age=300', $response->headers->get('Cache-Control'));
-        $response->assertHeader('X-RateLimit-Limit', 60);
+    }
+
+    public function test_config_is_not_throttled(): void
+    {
+        // SSR sends every visitor's request from the Nuxt server's IP, so a per-IP limit would be shared.
+        for ($i = 0; $i < 61; $i++) {
+            $response = $this->getJson('/api/wizard/config');
+            $response->assertOk();
+        }
+
+        $response->assertHeaderMissing('X-RateLimit-Limit');
     }
 }
