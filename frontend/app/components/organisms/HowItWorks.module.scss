@@ -1,0 +1,13 @@
+@use "~/assets/scss/mixins" as *;
+
+.section {
+  background-color: var(--surface);
+}
+
+.title {
+  @include section-title;
+}
+
+.text {
+  color: var(--muted);
+}

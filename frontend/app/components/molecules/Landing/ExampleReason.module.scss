@@ -1,0 +1,20 @@
+@use "~/assets/scss/mixins" as *;
+
+.divider {
+  border-top: 1px solid var(--line);
+}
+
+.number {
+  @include marker-square;
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+}
+
+.title {
+  font-size: var(--font-size-md);
+}
+
+.text {
+  font-size: var(--font-size-sm);
+  color: var(--muted);
+}

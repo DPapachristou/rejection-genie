@@ -1,0 +1,22 @@
+.hero {
+  text-align: center;
+}
+
+.title {
+  font-size: var(--font-size-hero);
+  font-weight: 800;
+}
+
+.titleAccent {
+  color: var(--accent);
+}
+
+.lead {
+  font-size: var(--font-size-lead);
+  color: var(--muted);
+}
+
+.note {
+  font-size: var(--font-size-sm);
+  color: var(--muted);
+}

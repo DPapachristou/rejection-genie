@@ -1,38 +1,35 @@
 <template>
-  <div
-    :class="[
-      'relative overflow-hidden backdrop-blur-xl transition-all duration-300',
-      'bg-white/[0.03] border border-[rgba(212,168,83,0.12)] rounded-[20px]',
-      sizeClasses,
-      glow && 'border-[rgba(212,168,83,0.25)] shadow-[0_0_40px_rgba(212,168,83,0.06)] hover:border-[rgba(212,168,83,0.35)] hover:shadow-[0_0_50px_rgba(212,168,83,0.1)]',
-      style.card,
-    ]"  
+  <component
+    :is="as"
+    :class="[style.card, variantClasses[variant]]"
   >
     <slot />
-  </div>
+  </component>
 </template>
- 
-<script setup>
-import style from './Card.module.scss';
 
-const props = defineProps({
-  size: {
+<script setup>
+import style from "./Card.module.scss";
+
+defineProps({
+  as: {
     type: String,
-    default: 'md',
-    validator: (val) => ['sm', 'md', 'lg', 'full'].includes(val),
+    default: "div",
   },
-  glow: {
-    type: Boolean,
-    default: false,
+  // bordered: white with a thin border (result cards, messages);
+  // raised: larger radius and a soft shadow (the wizard's form, processing and error cards);
+  // floating: shadow, no border (cards on the colored example scene);
+  // panel: page background color (the landing page's illustrations).
+  variant: {
+    type: String,
+    default: "bordered",
+    validator: (val) => ["bordered", "raised", "floating", "panel"].includes(val),
   },
 });
- 
-const sizeMap = {
-  sm: 'p-5 rounded-[14px]',
-  md: 'p-9',
-  lg: 'p-12',
-  full: 'p-9 w-full',
+
+const variantClasses = {
+  bordered: style.bordered,
+  raised: style.raised,
+  floating: style.floating,
+  panel: style.panel,
 };
- 
-const sizeClasses = computed(() => sizeMap[props.size]);
 </script>

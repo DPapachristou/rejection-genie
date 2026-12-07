@@ -1,0 +1,33 @@
+.title {
+  font-size: var(--font-size-page-title);
+  font-weight: 700;
+}
+
+.description {
+  color: var(--muted);
+
+  @include media(dense) {
+    font-size: var(--font-size-md);
+  }
+}
+
+// When the page is locked to the viewport, the fields scroll inside the card.
+.fields {
+  @include media(fit) {
+    overflow-y: auto;
+  }
+}
+
+// When the page scrolls, Previous/Continue stay visible at the bottom of the screen.
+.actions {
+  border-top: 1px solid var(--line);
+
+  @include media(flow) {
+    position: sticky;
+    bottom: 0;
+    z-index: 10;
+    border-bottom-right-radius: calc(var(--radius-lg) - 1px);
+    border-bottom-left-radius: calc(var(--radius-lg) - 1px);
+    background-color: var(--surface);
+  }
+}

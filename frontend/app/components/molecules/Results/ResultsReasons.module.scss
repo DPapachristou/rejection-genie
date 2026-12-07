@@ -1,0 +1,23 @@
+@use "~/assets/scss/mixins" as *;
+
+.title {
+  font-size: var(--font-size-3xl);
+  font-weight: 700;
+}
+
+.number {
+  @include marker-square(var(--radius-md));
+  font-weight: 700;
+}
+
+.reasonTitle {
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  overflow-wrap: break-word;
+}
+
+.explanation {
+  color: var(--muted);
+  overflow-wrap: break-word;
+}

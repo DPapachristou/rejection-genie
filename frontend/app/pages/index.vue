@@ -1,18 +1,15 @@
 <template>
-  <Header/>
-  <CtaSection/>
-  <ClientsLogos/>
-  <JoinUs/>
-  <Testimonial/>
-  <GetOnBoard/>
+  <div class="w-full">
+    <Hero />
+    <HowItWorks />
+    <Faq />
+    <FinalCta />
+  </div>
 </template>
 
 <script setup>
-import Header from '~/components/organisms/Header.vue'
-import CtaSection from '~/components/organisms/CtaSection.vue'
-import ClientsLogos from '~/components/organisms/ClientsLogos.vue'
-import JoinUs from '~/components/organisms/JoinUs.vue'
-import Testimonial from '~/components/organisms/Testimonial.vue'
-import GetOnBoard from '~/components/organisms/GetOnBoard.vue'
-
+import Hero from "~/components/organisms/Hero.vue";
+import HowItWorks from "~/components/organisms/HowItWorks.vue";
+import Faq from "~/components/organisms/Faq.vue";
+import FinalCta from "~/components/organisms/FinalCta.vue";
 </script>

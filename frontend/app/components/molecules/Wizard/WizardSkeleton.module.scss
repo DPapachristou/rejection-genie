@@ -1,0 +1,23 @@
+@use "~/assets/scss/mixins" as *;
+
+.skeleton {
+  @include skeleton-pulse;
+}
+
+.progress {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background-color: var(--surface);
+}
+
+.line {
+  @include skeleton-shape;
+}
+
+.block {
+  @include skeleton-shape(var(--radius-control));
+}
+
+.actions {
+  border-top: 1px solid var(--line);
+}

@@ -1,0 +1,11 @@
+.layout {
+  background-color: var(--bg);
+  color: var(--ink);
+}
+
+// Pages locked to the viewport (the wizard) scroll inside, not the page.
+.fitViewport {
+  @include media(fit) {
+    overflow: hidden;
+  }
+}

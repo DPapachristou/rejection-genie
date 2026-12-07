@@ -1,0 +1,54 @@
+// Styles shared by several SCSS modules: `@use "~/assets/scss/mixins" as *;`
+
+// Accent square with a number or an arrow (example and result reasons, next steps).
+// Sizes differ per use, so width and height stay in the template.
+@mixin marker-square($radius: var(--radius-sm)) {
+  border-radius: $radius;
+  background-color: var(--accent-soft);
+  color: var(--accent);
+}
+
+// White item with a thin border (next steps, example steps).
+@mixin list-item($radius: var(--radius-control)) {
+  border: 1px solid var(--line);
+  border-radius: $radius;
+  background-color: var(--surface);
+}
+
+// Section heading of the landing page (feature rows, FAQ).
+@mixin section-title {
+  font-size: var(--font-size-section-title);
+  font-weight: 700;
+}
+
+// Light placeholder shape in loading skeletons.
+@mixin skeleton-shape($radius: var(--radius-pill)) {
+  border-radius: $radius;
+  background-color: var(--line);
+}
+
+// Pulsing loading skeleton, still when the user prefers reduced motion.
+@mixin skeleton-pulse {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: skeleton-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  @keyframes skeleton-pulse {
+    50% {
+      opacity: 0.5;
+    }
+  }
+}
+
+// Hidden on screen but still read by screen readers (same as Tailwind's sr-only).
+@mixin sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border-width: 0;
+}

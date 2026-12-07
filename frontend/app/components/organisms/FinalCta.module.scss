@@ -1,0 +1,32 @@
+.cta {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+  background-color: var(--accent);
+  color: var(--on-accent);
+}
+
+// Faded lamp behind the text.
+.lamp {
+  position: absolute;
+  top: -40px;
+  right: 12%;
+  width: 360px;
+  height: 360px;
+  color: var(--on-accent);
+  opacity: 0.18;
+}
+
+// Above the lamp.
+.content {
+  position: relative;
+}
+
+.title {
+  font-size: var(--font-size-cta);
+  font-weight: 800;
+}
+
+.text {
+  color: color-mix(in srgb, var(--on-accent) 80%, transparent);
+}

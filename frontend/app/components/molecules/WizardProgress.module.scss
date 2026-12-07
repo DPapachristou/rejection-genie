@@ -1,0 +1,65 @@
+.progress {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background-color: var(--surface);
+}
+
+.label {
+  font-size: var(--font-size-sm);
+  color: var(--muted);
+}
+
+.bar {
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background-color: var(--accent-soft);
+}
+
+.fill {
+  border-radius: inherit;
+  background-color: var(--accent);
+  transition: width var(--duration-base) var(--ease-standard);
+}
+
+.item,
+.marker {
+  transition-property: color, background-color, border-color;
+  transition-timing-function: var(--ease-standard);
+  transition-duration: var(--duration-base);
+}
+
+.item {
+  border-radius: var(--radius-control);
+  font-weight: 500;
+}
+
+.marker {
+  border: 2px solid var(--line);
+  border-radius: 50%;
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  line-height: 1;
+  color: var(--muted);
+}
+
+// Step statuses, set on .item.
+.done .marker {
+  border-color: var(--accent);
+  background-color: var(--accent);
+  color: var(--on-accent);
+}
+
+.current {
+  background-color: var(--accent-soft);
+  color: var(--accent);
+
+  .marker {
+    border-color: var(--accent);
+    background-color: var(--surface);
+    color: var(--accent);
+  }
+}
+
+.upcoming {
+  color: var(--muted);
+}

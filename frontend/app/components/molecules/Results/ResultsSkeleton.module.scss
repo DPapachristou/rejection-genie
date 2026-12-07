@@ -1,0 +1,17 @@
+@use "~/assets/scss/mixins" as *;
+
+.skeleton {
+  @include skeleton-pulse;
+}
+
+.line {
+  @include skeleton-shape;
+}
+
+.block {
+  @include skeleton-shape(var(--radius-sm));
+}
+
+.square {
+  @include skeleton-shape(var(--radius-md));
+}

@@ -1,11 +1,24 @@
 .card {
-  &::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(138, 109, 43, 0.5), transparent);
-  }
+  border-radius: var(--radius);
+  background-color: var(--surface);
+}
+
+.bordered {
+  border: 1px solid var(--line);
+}
+
+.raised {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+.floating {
+  box-shadow: var(--shadow-float);
+}
+
+.panel {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background-color: var(--bg);
 }

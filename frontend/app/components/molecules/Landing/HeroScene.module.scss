@@ -1,0 +1,80 @@
+.scene {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  background:
+    radial-gradient(60% 80% at 15% 20%, var(--surface) 0%, transparent 70%),
+    radial-gradient(60% 90% at 85% 80%, var(--accent-glow) 0%, transparent 70%),
+    var(--accent-soft);
+
+  @include media(mobile) {
+    border-radius: 22px 22px 0 0;
+  }
+}
+
+.grid {
+  position: relative;
+  text-align: left;
+}
+
+.mail {
+  position: relative;
+}
+
+.mailHead {
+  border-bottom: 1px solid var(--line);
+  font-size: var(--font-size-sm);
+}
+
+.avatar {
+  border-radius: 50%;
+  background-color: var(--surface-muted);
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.muted {
+  color: var(--muted);
+}
+
+// Muted like the email's text, as in the mockup.
+.subject {
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.mailText {
+  font-size: var(--font-size-md);
+  color: var(--muted);
+}
+
+// Large bold text: 3.1:1 at this opacity, above AA's 3:1 for large text.
+.stamp {
+  position: absolute;
+  top: -16px;
+  right: -14px;
+  border: 3px solid var(--stamp);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-display);
+  font-size: var(--font-size-stamp);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--stamp);
+  opacity: 0.85;
+  transform: rotate(-10deg);
+}
+
+// The dotted path from the email to the analysis; it points down when the cards stack.
+.path {
+  color: var(--accent);
+
+  @include media(mobile) {
+    transform: rotate(90deg);
+  }
+}
+
+.analysisTitle {
+  font-family: var(--font-display);
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+}

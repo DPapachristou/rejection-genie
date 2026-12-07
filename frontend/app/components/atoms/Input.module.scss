@@ -1,0 +1,57 @@
+.control {
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-control);
+  outline: none;
+  background-color: var(--bg);
+  font-size: var(--font-size-input);
+  line-height: 1.5;
+  color: var(--ink);
+  appearance: none;
+  transition-property: border-color, background-color, box-shadow;
+  transition-timing-function: var(--ease-standard);
+  transition-duration: var(--duration-fast);
+
+  &::placeholder {
+    color: var(--muted);
+    opacity: 1;
+  }
+
+  &:focus {
+    border-color: var(--accent);
+    background-color: var(--surface);
+    box-shadow: var(--ring);
+  }
+}
+
+.error {
+  border-color: var(--stamp);
+  background-color: var(--stamp-soft);
+
+  &:focus {
+    border-color: var(--stamp);
+    box-shadow: 0 0 0 4px var(--stamp-soft);
+  }
+}
+
+// The mockups' chevron, in --muted (#5f5f66): a data URI can't read a CSS variable.
+.select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%235f5f66'%3E%3Cpath d='M5 7l5 6 5-6z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 16px;
+  cursor: pointer;
+}
+
+// A select without a value shows its placeholder option.
+.empty {
+  color: var(--muted);
+}
+
+// The options of a placeholder-colored select keep the normal text color.
+.option {
+  color: var(--ink);
+}
+
+.textarea {
+  resize: vertical;
+}

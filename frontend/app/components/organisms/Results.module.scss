@@ -1,0 +1,8 @@
+// Shown when there is no analysis, only a message (daily limit, failed analysis).
+.message {
+  text-align: center;
+}
+
+.messageText {
+  font-size: var(--font-size-lg);
+}

@@ -2,76 +2,74 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
+use App\Http\Requests\SubmitWizardRequest;
 use App\Models\Submission;
 use App\Services\RejectionAnalysisService;
+use App\Services\WizardConfigService;
 
 class WizardController extends Controller
 {
-    public function submit(Request $request, RejectionAnalysisService $analysisService)
+    public function submit(SubmitWizardRequest $request, RejectionAnalysisService $analysisService)
     {
-        $validated = $request->validate([
-            'role'             => 'required|string|max:255',
-            'industry'         => 'required|string|max:255',
-            'country'          => 'required|string|max:255',
-            'experience_level' => 'required|in:Entry Level,Mid Level,Senior Level,Executive',
-            'stage'            => 'required|string',
-            'feedback'         => 'required|in:Positive,Negative,Neutral,None',
-            'notes'            => 'nullable|string',
-            'salary_discussed' => 'required|in:Yes,No',
-            'currency'         => 'nullable|string|max:10',
-            'period'           => 'nullable|in:Monthly,Yearly',
-            'salary_type'      => 'nullable|in:Gross,Net',
-            'amount'           => 'nullable|numeric|min:0',
-            'job_description'  => 'nullable|string',
-            'overall_impression' => 'nullable|string',
-            'cv'               => 'nullable|file|mimes:pdf,doc,docx|max:5120',
-        ]);
+        $validated = $request->validated();
 
         $submission = Submission::create(collect($validated)->except('cv')->toArray());
 
-        // Daily rate limit: 50 API calls per day
+        // Daily OpenAI limit. Every attempt counts, failed or cut-off calls included (they are billed too).
+        // add() + increment() keeps the count atomic across concurrent requests.
         $dailyKey = 'openai_calls:' . now()->format('Y-m-d');
-        $dailyCalls = Cache::get($dailyKey, 0);
+        Cache::add($dailyKey, 0, now()->endOfDay());
+        $dailyCalls = Cache::increment($dailyKey);
 
-        if ($dailyCalls >= 50) {
-            $submission->update(['analysis' => 'Daily analysis limit reached. Please try again tomorrow.']);
+        if ($dailyCalls > config('services.openai.daily_limit')) {
+            $submission->update(['analysis' => Submission::DAILY_LIMIT_MESSAGE]);
 
-            return response()->json([
-                'success'  => true,
-                'id'       => $submission->id,
-                'analysis' => $submission->analysis,
-            ], 201);
+            return $this->submitResponse($submission);
         }
 
         try {
             $cvFile = $request->file('cv');
             $analysis = $analysisService->analyze($validated, $cvFile);
-            $submission->update(['analysis' => $analysis]);
-            Cache::put($dailyKey, $dailyCalls + 1, now()->endOfDay());
+            $submission->update([
+                'analysis' => json_encode($analysis, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR),
+            ]);
         } catch (\Throwable $e) {
             Log::error('OpenAI analysis failed for submission #' . $submission->id, [
                 'error' => $e->getMessage(),
             ]);
-            $submission->update(['analysis' => 'Analysis could not be generated at this time. Please try again later.']);
+            $submission->update(['analysis' => Submission::FAILURE_MESSAGE]);
         }
 
-        return response()->json([
-            'success'  => true,
-            'id'       => $submission->id,
-            'analysis' => $submission->analysis,
-        ], 201);
+        return $this->submitResponse($submission);
+    }
+
+    public function config(WizardConfigService $wizard)
+    {
+        // Changes only on deploy; short enough that an old config doesn't outlive a deploy for long.
+        return response()
+            ->json($wizard->toArray())
+            ->header('Cache-Control', 'public, max-age=300');
     }
 
     public function getSubmission($id)
     {
-        $submission = Submission::findOrFail($id);
+        $submission = Submission::where('public_id', $id)->firstOrFail();
 
         return response()->json([
-            'id'       => $submission->id,
-            'analysis' => $submission->analysis,
+            'id' => $submission->public_id,
+            ...$submission->presentAnalysis(),
+            'context' => $submission->publicContext(),
         ], 200);
+    }
+
+    private function submitResponse(Submission $submission)
+    {
+        return response()->json([
+            'success' => true,
+            'id' => $submission->public_id,
+            ...$submission->presentAnalysis(),
+        ], 201);
     }
 }

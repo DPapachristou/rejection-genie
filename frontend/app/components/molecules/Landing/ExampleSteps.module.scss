@@ -1,0 +1,30 @@
+@use "~/assets/scss/mixins" as *;
+
+.step {
+  @include list-item;
+  font-weight: 500;
+}
+
+.dot {
+  border: 2px solid var(--line);
+  border-radius: 50%;
+}
+
+// Statuses, set on .step.
+.done .dot {
+  border-color: var(--accent);
+  background-color: var(--accent);
+}
+
+.current {
+  border-color: var(--accent);
+  box-shadow: var(--ring);
+
+  .dot {
+    border-color: var(--accent);
+  }
+}
+
+.upcoming {
+  color: var(--muted);
+}
