@@ -1,7 +1,7 @@
 <template>
   <label
     for="cv-upload"
-    class="block mb-1.5 dense:mb-1"
+    class="block mb-2 dense:mb-1.5"
     :class="fieldStyle.label"
   >
     {{ field.label }}
@@ -18,28 +18,26 @@
     type="button"
     :aria-invalid="ARIA_INVALID[state]"
     :aria-describedby="DESCRIBED_BY[state]"
-    class="w-full px-3.5 py-3 dense:py-2"
+    class="w-full px-3.5 py-3 dense:py-2.5"
     :class="[style.button, STATE_CLASSES[state]]"
     @click="openFilePicker"
   >
     {{ buttonText }}
   </button>
-  <span
+  <p
     v-if="cvError"
     id="cv-error"
     role="alert"
-    class="flex items-center gap-1 mt-1.5"
+    class="mt-1.5"
     :class="fieldStyle.errorMessage"
   >
-    <span>✦</span>
     {{ cvError }}
-  </span>
+  </p>
   <p
     v-else-if="cvFile"
-    class="mt-2"
+    class="mt-1.5"
     :class="style.selectedNote"
   >
-    <span>✦</span>
     {{ cvFile.name }} selected
   </p>
   <p

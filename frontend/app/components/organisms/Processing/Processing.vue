@@ -1,18 +1,19 @@
 <template>
   <div class="site-container py-12 mobile:py-8">
     <Card
+      variant="raised"
       class="w-full max-w-[560px] mx-auto px-10 py-12 mobile:px-6 mobile:py-10"
       :class="style.card"
       role="status"
       aria-live="polite"
     >
-      <div
-        class="w-10 h-10 mx-auto"
-        :class="style.spinner"
-        aria-hidden="true"
-      ></div>
+      <Lamp
+        class="w-16 h-16 mx-auto"
+        :class="style.lamp"
+        :smoke-class="style.smoke"
+      />
       <h1
-        class="mt-8"
+        class="mt-6"
         :class="style.title"
       >
         Analyzing your rejection…
@@ -32,6 +33,7 @@ import style from "./Processing.module.scss";
 import { watch } from "vue";
 import { useWizardStore } from "~/stores/wizard";
 import Card from "~/components/atoms/Card/Card.vue";
+import Lamp from "~/components/atoms/Lamp.vue";
 
 const router = useRouter();
 const wizardStore = useWizardStore();

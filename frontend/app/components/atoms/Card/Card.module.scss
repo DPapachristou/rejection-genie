@@ -1,10 +1,24 @@
 .card {
-  border: 1px solid var(--gold-soft);
   border-radius: var(--radius);
   background-color: var(--surface);
 }
 
-// Gold top edge.
-.accent {
-  border-top: 3px solid var(--gold);
+.bordered {
+  border: 1px solid var(--line);
+}
+
+.raised {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+.floating {
+  box-shadow: var(--shadow-float);
+}
+
+.panel {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background-color: var(--bg);
 }

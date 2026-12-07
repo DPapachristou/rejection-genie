@@ -1,10 +1,12 @@
 <template>
+  <!-- Both columns start at the top: the progress card lines up with the form card. When the page is
+       locked to the viewport (fit), the grid is only as tall as the form card (at most the page height),
+       and the page centers it vertically. -->
   <div
     v-if="currentStep"
-    class="grid grid-cols-[240px_minmax(0,1fr)] gap-12 items-start short:items-center mobile:grid-cols-1 mobile:gap-6 fit:h-full fit:grid-rows-[minmax(0,1fr)] fit:items-center"
+    class="grid grid-cols-[260px_minmax(0,1fr)] gap-12 items-start mobile:grid-cols-1 mobile:gap-5 fit:max-h-full fit:grid-rows-[minmax(0,auto)]"
   >
     <WizardProgress
-      class="self-start fit:self-center short:self-center"
       :class="style.progress"
       :steps="steps"
       :current-step-id="currentStep.id"

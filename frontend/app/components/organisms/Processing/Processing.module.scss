@@ -2,33 +2,56 @@
   text-align: center;
 }
 
-// Gold ring spinner: a muted track with one gold segment.
-.spinner {
-  border: 3px solid var(--border);
-  border-top-color: var(--gold);
-  border-radius: 50%;
-  animation: spin 0.9s linear infinite;
+// The lamp rocks gently and its smoke rises while the analysis runs. Still with reduced motion.
+.lamp {
+  display: block;
+  color: var(--accent);
+  overflow: visible;
+
+  @media (prefers-reduced-motion: no-preference) {
+    transform-origin: 50% 80%;
+    animation: rock 2.4s ease-in-out infinite;
+  }
+}
+
+.smoke {
+  @media (prefers-reduced-motion: no-preference) {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: rise 2.4s ease-in-out infinite;
+  }
 }
 
 .title {
-  font-size: var(--font-size-card-title);
+  font-size: var(--font-size-page-title);
   font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
 }
 
 .text {
   color: var(--muted);
 }
 
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
+@keyframes rock {
+  0%,
+  100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(4deg);
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .spinner {
-    animation-duration: 2.4s;
+@keyframes rise {
+  0% {
+    opacity: 0.6;
+    transform: translateY(0) scaleY(1);
+  }
+  50% {
+    opacity: 0.15;
+    transform: translateY(-4px) scaleY(1.15);
+  }
+  100% {
+    opacity: 0.6;
+    transform: translateY(0) scaleY(1);
   }
 }

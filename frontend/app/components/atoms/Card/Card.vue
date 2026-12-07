@@ -1,7 +1,7 @@
 <template>
   <component
     :is="as"
-    :class="classes"
+    :class="[style.card, variantClasses[variant]]"
   >
     <slot />
   </component>
@@ -10,16 +10,26 @@
 <script setup>
 import style from "./Card.module.scss";
 
-const props = defineProps({
+defineProps({
   as: {
     type: String,
     default: "div",
   },
-  accent: {
-    type: Boolean,
-    default: false,
+  // bordered: white with a thin border (result cards, messages);
+  // raised: larger radius and a soft shadow (the wizard's form, processing and error cards);
+  // floating: shadow, no border (cards on the colored example scene);
+  // panel: page background color (the landing page's illustrations).
+  variant: {
+    type: String,
+    default: "bordered",
+    validator: (val) => ["bordered", "raised", "floating", "panel"].includes(val),
   },
 });
 
-const classes = computed(() => [style.card, props.accent && style.accent]);
+const variantClasses = {
+  bordered: style.bordered,
+  raised: style.raised,
+  floating: style.floating,
+  panel: style.panel,
+};
 </script>

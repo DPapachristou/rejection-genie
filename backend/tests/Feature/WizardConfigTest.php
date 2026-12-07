@@ -26,14 +26,29 @@ class WizardConfigTest extends TestCase
             array_column($steps, 'id'),
         );
         $this->assertSame(
-            ['Role Context', 'Hiring Process', 'Salary & Benefits', 'Job Description', 'Your Impression'],
+            ['Role context', 'Hiring process', 'Salary & benefits', 'Job description', 'Your impression'],
             array_column($steps, 'title'),
         );
 
         foreach ($steps as $step) {
+            $this->assertIsString($step['headline']);
             $this->assertIsString($step['description']);
             $this->assertNotEmpty($step['fields']);
         }
+    }
+
+    public function test_each_step_has_a_headline_for_the_wizard_heading(): void
+    {
+        $this->assertSame(
+            [
+                'role_context' => 'What role was it?',
+                'hiring_process' => 'How far did you get?',
+                'salary_benefits' => 'Did money come up?',
+                'job_description' => 'What did they ask for?',
+                'your_impression' => 'How did it feel?',
+            ],
+            array_column($this->config()['steps'], 'headline', 'id'),
+        );
     }
 
     public function test_every_field_has_the_documented_shape(): void
@@ -128,6 +143,7 @@ class WizardConfigTest extends TestCase
             $this->assertFalse($fields[$name]['required'], $name);
             $this->assertSame('salary_discussed', $fields[$name]['required_if']['field'], $name);
             $this->assertSame('yes', $fields[$name]['required_if']['value'], $name);
+            $this->assertSame('Please fill this in, since salary was discussed.', $fields[$name]['required_if']['message'], $name);
         }
         $this->assertSame('number', $fields['amount']['type']);
     }

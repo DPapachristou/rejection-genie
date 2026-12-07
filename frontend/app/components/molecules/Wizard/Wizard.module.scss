@@ -1,19 +1,32 @@
 // Shared by the wizard's fields (WizardStep and WizardFileInput).
 
 .formGroup {
-  animation: fadeSlideUp 0.5s ease-out both;
+  // Room around a field scrolled into view (the first error after Continue).
+  scroll-margin: 12px;
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: fadeSlideUp 0.5s ease-out both;
+  }
+
+  // When the page scrolls, keep the field above the sticky Previous/Continue row.
+  @include media(flow) {
+    scroll-margin-bottom: 136px;
+  }
 }
 
 .label {
   font-size: var(--font-size-md);
-  font-weight: 500;
-  color: var(--text);
+  font-weight: 600;
+  color: var(--ink);
 }
 
 .errorMessage {
-  font-size: 12px;
-  color: var(--danger);
-  animation: shakeIn 0.3s ease-out;
+  font-size: var(--font-size-sm);
+  color: var(--stamp-ink);
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: shakeIn 0.3s ease-out;
+  }
 }
 
 @keyframes fadeSlideUp {

@@ -26,7 +26,7 @@ export const validateField = (field, values) => {
 };
 
 // As in the original step components: a field's error goes away as soon as the field has a value,
-// except on Salary & Benefits, where errors stay until the next Continue.
+// except on Salary & benefits, where errors stay until the next Continue.
 const STEPS_KEEPING_ERRORS_UNTIL_CONTINUE = ["salary_benefits"];
 
 export const clearsErrorsOnInput = (step) => !STEPS_KEEPING_ERRORS_UNTIL_CONTINUE.includes(step.id);

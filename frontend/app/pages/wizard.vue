@@ -1,5 +1,5 @@
 <template>
-  <div class="site-container fit:h-full">
+  <div class="site-container fit:h-full fit:flex fit:flex-col fit:justify-center">
     <Wizard />
   </div>
 </template>

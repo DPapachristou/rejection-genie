@@ -1,17 +1,20 @@
 <template>
-  <footer :class="[style.footer, variant.footer]">
+  <footer :class="variant.footer">
     <div
-      class="site-container flex items-center justify-between mobile:flex-col"
-      :class="[style.row, variant.row]"
+      class="site-container flex items-center justify-between mobile:flex-col mobile:gap-2"
+      :class="style.row"
     >
-      <Wordmark :size="variant.wordmark" />
-      <span :class="style.copyright">© RejectionGenie 2026</span>
+      <Logo
+        to="/"
+        size="sm"
+      />
+      <span>© Rejection Genie 2026</span>
     </div>
   </footer>
 </template>
 
 <script setup>
-import Wordmark from "~/components/atoms/Wordmark.vue";
+import Logo from "~/components/atoms/Logo.vue";
 
 import style from "./SiteFooter.module.scss";
 
@@ -22,10 +25,10 @@ const props = defineProps({
   },
 });
 
-// Layout classes and wordmark size for the full and the compact footer.
+// The full footer has the mockups' spacing; the compact one (processing, error and results pages) less.
 const VARIANTS = {
-  full: { footer: "py-8", row: "mobile:gap-3", wordmark: "md" },
-  compact: { footer: "py-4", row: "mobile:gap-1.5", wordmark: "sm" },
+  full: { footer: "py-10" },
+  compact: { footer: "py-6" },
 };
 
 const variant = computed(() => (props.compact ? VARIANTS.compact : VARIANTS.full));

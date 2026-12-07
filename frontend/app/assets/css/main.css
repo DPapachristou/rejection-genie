@@ -3,75 +3,98 @@
 @plugin "@tailwindcss/typography";
 
 /*
- * Design tokens (source: docs/home.html).
+ * Design tokens (source: docs/mockups/rejection-genie-*.html, the light design).
  * `static` makes Tailwind always emit these as CSS variables, so SCSS modules
  * can read them even when no utility class uses a given token.
  * Templates only use Tailwind for layout; colors, borders and typography live in
  * SCSS modules (see CONVENTIONS.md), which use the short names below.
  */
 @theme static {
-  --color-bg: #2b2b2b;
-  --color-surface: #333333;
-  --color-surface-2: #3a3a3a;
-  --color-border: #474747;
-  --color-gold: #c29a4a;
-  --color-gold-hover: #d0a956;
-  --color-gold-soft: rgb(194 154 74 / 0.35);
-  --color-text: #f2f2f2;
-  --color-muted: #a8a8a8;
-  --color-on-gold: #1f1f1f;
-  --color-danger: #e85454;
+  --color-bg: #f7f6f2;
+  --color-surface: #ffffff;
+  /* Avatar of the example rejection email. */
+  --color-surface-muted: #f1f0ec;
+  --color-ink: #121212;
+  --color-muted: #5f5f66;
+  --color-line: #e4e2db;
+  --color-accent: #4b3bff;
+  --color-accent-soft: #ecebff;
+  /* The lighter violet of the gradients (example scene, pep talk). */
+  --color-accent-glow: #dcd8ff;
+  --color-on-accent: #ffffff;
+  /* The REJECTED stamp and error borders. Only 3.9:1 on white: too light for small text. */
+  --color-stamp: #e5484d;
+  /* Error messages: the same red, dark enough for AA on white and on --stamp-soft. */
+  --color-stamp-ink: #ce2c31;
+  /* Background of a control with an error. */
+  --color-stamp-soft: #fff6f6;
 
-  --radius-card: 14px;
-  --radius-control: calc(var(--radius-card) - 4px);
+  --radius-card: 18px;
 
-  --container-page: 1120px;
+  --container-page: 1160px;
 
-  --font-sans: "Inter", system-ui, sans-serif;
-  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
 }
 
-/* The mockup's short token names, for SCSS modules and plain CSS. */
+/* The mockups' short token names, for SCSS modules and plain CSS. */
 :root {
   --bg: var(--color-bg);
   --surface: var(--color-surface);
-  --surface-2: var(--color-surface-2);
-  --border: var(--color-border);
-  --gold: var(--color-gold);
-  --gold-soft: var(--color-gold-soft);
-  --text: var(--color-text);
+  --surface-muted: var(--color-surface-muted);
+  --ink: var(--color-ink);
   --muted: var(--color-muted);
-  --radius: var(--radius-card);
+  --line: var(--color-line);
+  --accent: var(--color-accent);
+  --accent-soft: var(--color-accent-soft);
+  --accent-glow: var(--color-accent-glow);
+  --on-accent: var(--color-on-accent);
+  --stamp: var(--color-stamp);
+  --stamp-ink: var(--color-stamp-ink);
+  --stamp-soft: var(--color-stamp-soft);
   --container: var(--container-page);
 
-  --gold-hover: var(--color-gold-hover);
-  --on-gold: var(--color-on-gold);
-  --danger: var(--color-danger);
-  /* Focus rings of inputs. */
-  --gold-ring: color-mix(in srgb, var(--color-gold) 20%, transparent);
-  --danger-ring: color-mix(in srgb, var(--color-danger) 25%, transparent);
+  /* Radii, smallest first. --radius is the mockups' card radius. */
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-control: 12px;
+  --radius-item: 14px;
+  --radius: var(--radius-card);
+  --radius-lg: 24px;
+  --radius-xl: 28px;
   --radius-pill: 9999px;
-  --shadow-card: 0 30px 60px rgb(0 0 0 / 0.35);
 
-  /* Type scale. sm, lg and xl are Tailwind's text-sm/lg/xl, with their line heights. */
+  /* Focus ring of controls and the current item of a list. */
+  --ring: 0 0 0 4px var(--accent-soft);
+  --shadow-button: 0 6px 20px rgb(75 59 255 / 0.25);
+  --shadow-button-hover: 0 10px 26px rgb(75 59 255 / 0.32);
+  /* Cards floating on a colored background (the example scene). */
+  --shadow-float: 0 20px 50px rgb(31 24 120 / 0.12);
+  /* The wizard's form card. */
+  --shadow-card: 0 20px 50px rgb(31 24 120 / 0.06);
+
+  /* Type scale. Body text is 17px with a 1.6 line height; headings use the display font. */
   --font-size-xs: 13px;
-  --font-size-sm: 0.875rem;
-  --line-height-sm: calc(1.25 / 0.875);
+  --font-size-sm: 14px;
   --font-size-md: 15px;
-  --font-size-lg: 1.125rem;
-  --line-height-lg: calc(1.75 / 1.125);
-  --font-size-xl: 1.25rem;
-  --line-height-xl: 1.4;
-  --font-size-wordmark: 22px;
+  --font-size-input: 16px;
+  --font-size-base: 17px;
+  --font-size-lg: 18px;
+  --font-size-lead: 19px;
+  --font-size-xl: 20px;
+  --font-size-logo: 21px;
+  --font-size-stamp: 22px;
+  --font-size-2xl: 24px;
+  --font-size-3xl: 28px;
   /* Fluid headings, largest first. */
-  --font-size-hero: clamp(42px, 6vw, 68px);
-  --font-size-page-title: clamp(30px, 4.5vw, 44px);
-  --font-size-quote: clamp(28px, 3.6vw, 40px);
-  --font-size-section-title: clamp(28px, 4vw, 38px);
-  --font-size-cta: clamp(26px, 3.4vw, 34px);
-  --font-size-pep-talk: clamp(24px, 3vw, 32px);
-  --font-size-card-title: clamp(24px, 3vw, 30px);
-  --font-size-step-title: clamp(22px, 2.2vw, 26px);
+  --font-size-hero: clamp(46px, 7vw, 88px);
+  --font-size-display: clamp(38px, 5vw, 56px);
+  --font-size-section-title: clamp(34px, 4vw, 52px);
+  --font-size-cta: clamp(32px, 4vw, 48px);
+  --font-size-page-title: clamp(32px, 4vw, 44px);
+  --line-height-body: 1.6;
+  --line-height-heading: 1.05;
+  --letter-spacing-heading: -0.03em;
 
   /* Transitions (Tailwind's default easing). */
   --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
@@ -82,32 +105,49 @@
 /* Breakpoints: defined only here. nuxt.config.ts passes these media queries to SCSS modules
    (`@include media(mobile)`, see app/assets/scss/_media.scss), so keep each variant on one line,
    in the form used below.
-   The mockup's single breakpoint. */
+   The mockups' single breakpoint. */
 @custom-variant mobile (@media (max-width: 860px));
 @custom-variant desktop (@media (min-width: 861px));
-/* Desktop with enough height to lock a page to the viewport (used by the wizard). */
-@custom-variant fit (@media (min-width: 861px) and (min-height: 720px));
+/* Desktop with enough height to lock a page to the viewport (used by the wizard): the `dense` height
+   plus a 30px margin. */
+@custom-variant fit (@media (min-width: 861px) and (min-height: 830px));
 /* Exact opposite of `fit`: the page scrolls normally (mobile, or short desktop windows). */
-@custom-variant flow (@media not all and (min-width: 861px) and (min-height: 720px));
-/* Desktop windows too short for the spacious wizard layout, which therefore needs min-height: 690px.
-   Measured on the production build (1440 and 1920 wide): the tallest step (Hiring Process) needs 681px
-   for every step to fit with Continue visible and no scrolling; rounded up to 690px. Re-measure if the
-   wizard's spacing, header or fields change. */
-@custom-variant dense (@media (min-width: 861px) and (height < 690px));
-/* Desktop windows below the `fit` height (dense, plus the 690–719px band): the wizard is
-   centered with a min-height instead of being locked to the viewport. */
-@custom-variant short (@media (min-width: 861px) and (height < 720px));
+@custom-variant flow (@media not all and (min-width: 861px) and (min-height: 830px));
+/* Desktop windows below the `fit` height (dense, plus the 800–829px band): the wizard is
+   centered with a min-height instead of being locked to the viewport.
+   Declared before `dense`, so `dense:` classes override `short:` ones (variants apply in this order).
+   `dense` must stay inside `short`: keep this height above the `dense` one. */
+@custom-variant short (@media (min-width: 861px) and (height < 830px));
+/* Desktop windows too short for the spacious wizard layout, which therefore needs min-height: 800px.
+   Measured on the production build (1280, 1440 and 1920 wide, empty steps, light design, "half" fields
+   two per row on all desktop sizes): in the locked layout, header (76px) + page padding (48px) + the
+   taller of the progress and form cards, with the fields' hidden overflow added. The tallest step
+   (Job description, two full-width fields with a 144px textarea) needs 793px for every step to fit
+   with Continue visible and no scrolling (Salary & benefits 765px, Hiring process 761px, Role context
+   665px, Your impression 661px); rounded up to 800px. Spacing, controls and the actions row are the
+   mockup's values; the page padding (24px top and bottom) is already below the mockup's 48/72px.
+   Errors add lines, so a step with errors may still scroll inside the card. Re-measure
+   (docs/screenshot-harness, measure.mjs) if the wizard's spacing, header or fields change. */
+@custom-variant dense (@media (min-width: 861px) and (height < 800px));
 
 @layer base {
   html {
-    color-scheme: dark;
+    color-scheme: light;
   }
 
   body {
-    font-size: 16px;
-    line-height: 1.6;
-    color: var(--color-text);
+    font-size: var(--font-size-base);
+    line-height: var(--line-height-body);
+    color: var(--color-ink);
     background: var(--color-bg);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    line-height: var(--line-height-heading);
+    letter-spacing: var(--letter-spacing-heading);
   }
 }
 
@@ -125,7 +165,7 @@ body {
 
 *:not(html):not(body) {
   scrollbar-width: thin;
-  scrollbar-color: rgba(212, 168, 83, 0.3) transparent;
+  scrollbar-color: color-mix(in srgb, var(--muted) 30%, transparent) transparent;
 }
 
 *:not(html):not(body)::-webkit-scrollbar {
@@ -138,10 +178,10 @@ body {
 }
 
 *:not(html):not(body)::-webkit-scrollbar-thumb {
-  background: rgba(212, 168, 83, 0.25);
+  background: color-mix(in srgb, var(--muted) 25%, transparent);
   border-radius: 3px;
 }
 
 *:not(html):not(body)::-webkit-scrollbar-thumb:hover {
-  background: rgba(212, 168, 83, 0.45);
+  background: color-mix(in srgb, var(--muted) 45%, transparent);
 }

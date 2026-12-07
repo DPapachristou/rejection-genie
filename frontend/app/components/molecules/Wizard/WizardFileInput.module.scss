@@ -1,11 +1,12 @@
 .button {
-  border: 1px dashed;
+  border: 1.5px dashed;
   border-radius: var(--radius-control);
-  background-color: var(--surface-2);
-  font-size: var(--font-size-md);
+  background-color: var(--bg);
+  font-size: var(--font-size-input);
   text-align: left;
+  overflow-wrap: anywhere;
   cursor: pointer;
-  transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke;
+  transition-property: color, background-color, border-color, box-shadow;
   transition-timing-function: var(--ease-standard);
   transition-duration: var(--duration-fast);
 
@@ -17,15 +18,16 @@
 // States, set on .button.
 .empty,
 .selected {
-  border-color: var(--border);
+  border-color: var(--line);
 
   @include hover {
-    border-color: var(--gold);
+    border-color: var(--accent);
   }
 
   &:focus-visible {
-    border-color: var(--gold);
-    box-shadow: 0 0 0 3px var(--gold-ring);
+    border-color: var(--accent);
+    background-color: var(--surface);
+    box-shadow: var(--ring);
   }
 }
 
@@ -34,26 +36,27 @@
 }
 
 .selected {
-  color: var(--text);
+  color: var(--ink);
 }
 
 .error {
-  border-color: var(--danger);
+  border-color: var(--stamp);
+  background-color: var(--stamp-soft);
   color: var(--muted);
 
   &:focus-visible {
-    border-color: var(--danger);
-    box-shadow: 0 0 0 3px var(--danger-ring);
+    box-shadow: 0 0 0 4px var(--stamp-soft);
   }
 }
 
 .selectedNote,
 .help {
-  font-size: var(--font-size-xs);
+  font-size: var(--font-size-sm);
 }
 
 .selectedNote {
-  color: var(--gold);
+  font-weight: 500;
+  color: var(--accent);
 }
 
 .help {

@@ -24,7 +24,7 @@ const isCompactFooter = computed(() => footer.value === "compact");
 const fitViewport = computed(() => route.meta.fitViewport === true);
 
 const MAIN_CLASSES = {
-  fitViewport: "flex-1 w-full py-8 fit:min-h-0 fit:py-6 dense:py-4 short:flex short:flex-col short:justify-center",
+  fitViewport: "flex-1 w-full pt-6 pb-12 desktop:pt-12 desktop:pb-[72px] fit:min-h-0 fit:py-6 short:py-8 dense:py-4 short:flex short:flex-col short:justify-center",
   centered: "flex-1 w-full flex flex-col items-center justify-center",
 };
 

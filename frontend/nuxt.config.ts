@@ -22,10 +22,17 @@ export default defineNuxtConfig({
   css: ['~/assets/css/main.css'],
   modules: ['@pinia/nuxt', '@nuxtjs/device', '@nuxt/fonts'],
   // Self-hosted at build time from Google Fonts, with metric-matched fallback faces.
+  // Bricolage Grotesque (headings) keeps its optical size axis, so large headings get the display cut.
   fonts: {
     families: [
-      { name: 'Inter', provider: 'google', weights: [400, 500, 600, 700], styles: ['normal'] },
-      { name: 'Instrument Serif', provider: 'google', weights: [400], styles: ['italic'] },
+      {
+        name: 'Bricolage Grotesque',
+        provider: 'google',
+        weights: [500, 700, 800],
+        styles: ['normal'],
+        variableAxis: { opsz: [[12, 96]] },
+      },
+      { name: 'DM Sans', provider: 'google', weights: [400, 500, 600], styles: ['normal'] },
     ],
   },
   components: { dirs: ['~/components'] },

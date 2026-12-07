@@ -11,13 +11,15 @@ Everything else goes in a CSS module next to the component (`Button.vue` → `Bu
 colors, borders, radius, typography, shadows, backgrounds, transitions, states (hover, focus,
 disabled), position, overflow, z-index and any component-specific style.
 
-- Use the design tokens from `app/assets/css/main.css` (`--bg`, `--surface`, `--gold`, `--border`,
-  `--radius`, `--font-size-md`, …) instead of hard-coded colors and sizes.
+- Use the design tokens from `app/assets/css/main.css` (`--bg`, `--surface`, `--ink`, `--muted`, `--line`,
+  `--accent`, `--stamp`, `--radius`, `--font-size-md`, …) instead of hard-coded colors and sizes. Headings
+  (`h1`–`h3`) get the display font from the base styles in `main.css`. For small error text use
+  `--stamp-ink`: `--stamp` is too light for text below AA's large size.
 - Breakpoints are defined once, as the `@custom-variant` rules in `main.css`. In a module, use the
   `media` mixin with the same names: `@include media(mobile) { … }`. Use `@include hover { … }` for
   hover styles (like Tailwind's `hover:`, only on devices that can hover). Both mixins are available
   in every SCSS file without a `@use`.
-- Shared styles (eyebrow, tag, step number, skeleton shape, sr-only) are mixins in
+- Shared styles (marker square, list item, section title, skeleton shape and pulse, sr-only) are mixins in
   `app/assets/scss/_mixins.scss`: `@use "~/assets/scss/mixins" as *;`.
 - Don't use `@apply`, `@reference` or `@variant` in SCSS modules: Tailwind doesn't process `.scss`
   files, so these would reach the browser unprocessed.
@@ -41,7 +43,7 @@ import style from "./Button.module.scss";
 
 defineProps({ variant: { type: String, default: "primary" } });
 
-const variantClasses = { primary: style.primary, ghost: style.ghost };
+const variantClasses = { primary: style.primary, ghost: style.ghost, light: style.light };
 </script>
 ```
 
@@ -49,16 +51,17 @@ const variantClasses = { primary: style.primary, ghost: style.ghost };
 // Button.module.scss
 .button {
   border-radius: var(--radius-control);
-  font-size: var(--font-size-md);
+  font-size: var(--font-size-base);
   font-weight: 600;
 }
 
 .primary {
-  background-color: var(--gold);
-  color: var(--on-gold);
+  background-color: var(--accent);
+  color: var(--on-accent);
+  box-shadow: var(--shadow-button);
 
   @include hover {
-    background-color: var(--gold-hover);
+    box-shadow: var(--shadow-button-hover);
   }
 }
 ```
