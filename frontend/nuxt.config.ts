@@ -16,7 +16,16 @@ export default defineNuxtConfig({
   app: {
     head: {
       htmlAttrs: { lang: 'en' },
-      title: 'Rejection Genie - Find out why you got rejected',
+      // Page meta (description, Open Graph, Twitter card) is set in app.vue, from the site URL at runtime.
+      title: 'Rejection Genie: Got rejected? Find out why.',
+      link: [
+        // sizes="32x32" on the .ico lets browsers that support SVG pick favicon.svg instead.
+        { rel: 'icon', href: '/favicon.ico', sizes: '32x32' },
+        { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' },
+        { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
+        { rel: 'manifest', href: '/site.webmanifest' },
+      ],
+      meta: [{ name: 'theme-color', content: '#f7f6f2' }],
     },
   },
   css: ['~/assets/css/main.css'],
@@ -48,9 +57,12 @@ export default defineNuxtConfig({
       },
     },
   },
+  // Set at runtime from env, no rebuild needed: NUXT_PUBLIC_API_BASE, NUXT_PUBLIC_SITE_URL (see .env.example).
   runtimeConfig: {
     public: {
-      apiBase: 'http://localhost:8000'
+      apiBase: 'http://localhost:8000',
+      // The site's public URL, for absolute links in meta tags, robots.txt and the sitemap. Empty: left out.
+      siteUrl: '',
     }
   }
 })
