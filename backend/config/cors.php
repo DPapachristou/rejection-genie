@@ -15,11 +15,17 @@ return [
     |
     */
 
-    'paths' => ['api/*', 'sanctum/csrf-cookie'],
+    'paths' => ['api/*'],
 
     'allowed_methods' => ['*'],
 
-    'allowed_origins' => ['http://localhost:3000'],
+    // The frontend's origin(s), from CORS_ALLOWED_ORIGINS: comma-separated, scheme and host (and port),
+    // trailing slashes removed, e.g. "https://example.com,https://www.example.com". A "*" entry is dropped:
+    // a wildcard would let any site call the API from its visitors' browsers.
+    'allowed_origins' => array_values(array_filter(
+        array_map(fn (string $origin) => rtrim(trim($origin), '/'), explode(',', (string) env('CORS_ALLOWED_ORIGINS', 'http://localhost:3000'))),
+        fn (string $origin) => $origin !== '' && $origin !== '*',
+    )),
 
     'allowed_origins_patterns' => [],
 
