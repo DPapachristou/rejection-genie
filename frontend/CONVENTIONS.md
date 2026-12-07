@@ -23,7 +23,8 @@ disabled), position, overflow, z-index and any component-specific style.
   files, so these would reach the browser unprocessed.
 - When a class depends on a status, map the status to module classes in the script.
 - **Exception:** `ResultsLegacy.vue` keeps `prose` (`@tailwindcss/typography`), because it styles any
-  markdown element the old analyses may contain.
+  markdown element the old analyses may contain. Only `prose` itself stays in the template: its colors
+  are set in `ResultsLegacy.module.scss` through the plugin's `--tw-prose-*` variables.
 
 ```vue
 <template>
