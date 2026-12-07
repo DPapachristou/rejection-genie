@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Log;
 use App\Http\Requests\SubmitWizardRequest;
 use App\Models\Submission;
 use App\Services\RejectionAnalysisService;
+use App\Services\WizardConfigService;
 
 class WizardController extends Controller
 {
@@ -16,11 +17,13 @@ class WizardController extends Controller
 
         $submission = Submission::create(collect($validated)->except('cv')->toArray());
 
-        // Daily rate limit: 50 API calls per day
+        // Daily OpenAI limit. Every attempt counts, failed or cut-off calls included (they are billed too).
+        // add() + increment() keeps the count atomic across concurrent requests.
         $dailyKey = 'openai_calls:' . now()->format('Y-m-d');
-        $dailyCalls = Cache::get($dailyKey, 0);
+        Cache::add($dailyKey, 0, now()->endOfDay());
+        $dailyCalls = Cache::increment($dailyKey);
 
-        if ($dailyCalls >= 50) {
+        if ($dailyCalls > config('services.openai.daily_limit')) {
             $submission->update(['analysis' => Submission::DAILY_LIMIT_MESSAGE]);
 
             return $this->submitResponse($submission);
@@ -32,7 +35,6 @@ class WizardController extends Controller
             $submission->update([
                 'analysis' => json_encode($analysis, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR),
             ]);
-            Cache::put($dailyKey, $dailyCalls + 1, now()->endOfDay());
         } catch (\Throwable $e) {
             Log::error('OpenAI analysis failed for submission #' . $submission->id, [
                 'error' => $e->getMessage(),
@@ -41,6 +43,14 @@ class WizardController extends Controller
         }
 
         return $this->submitResponse($submission);
+    }
+
+    public function config(WizardConfigService $wizard)
+    {
+        // Changes only on deploy; short enough that an old config doesn't outlive a deploy for long.
+        return response()
+            ->json($wizard->toArray())
+            ->header('Cache-Control', 'public, max-age=300');
     }
 
     public function getSubmission($id)

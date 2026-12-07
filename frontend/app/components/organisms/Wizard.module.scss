@@ -1,0 +1,7 @@
+// On desktop the step list stays in view while a long step scrolls.
+.progress {
+  @include media(desktop) {
+    position: sticky;
+    top: 1.5rem;
+  }
+}

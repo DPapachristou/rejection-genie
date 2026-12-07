@@ -1,0 +1,36 @@
+@use "~/assets/scss/mixins" as *;
+
+// Space above the section when the hero's "How it works" link scrolls to it.
+.section {
+  border-top: 1px solid var(--border);
+  scroll-margin-top: 1.5rem;
+
+  @include media(mobile) {
+    scroll-margin-top: 1rem;
+  }
+}
+
+.eyebrow {
+  @include eyebrow;
+}
+
+.title {
+  font-size: var(--font-size-section-title);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.number {
+  @include step-number;
+}
+
+.cardTitle {
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+  line-height: var(--line-height-lg);
+}
+
+.text {
+  color: var(--muted);
+}

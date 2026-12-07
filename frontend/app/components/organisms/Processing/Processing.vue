@@ -1,15 +1,26 @@
 <template>
   <div class="site-container py-12 mobile:py-8">
     <Card
-      class="w-full max-w-[560px] mx-auto px-10 py-12 text-center mobile:px-6 mobile:py-10"
+      class="w-full max-w-[560px] mx-auto px-10 py-12 mobile:px-6 mobile:py-10"
+      :class="style.card"
       role="status"
       aria-live="polite"
     >
-      <div :class="style.spinner" aria-hidden="true"></div>
-      <h1 class="mt-8 text-[clamp(24px,3vw,30px)] font-bold leading-[1.2] tracking-[-0.02em]">
-        Analyzing your rejection&hellip;
+      <div
+        class="w-10 h-10 mx-auto"
+        :class="style.spinner"
+        aria-hidden="true"
+      ></div>
+      <h1
+        class="mt-8"
+        :class="style.title"
+      >
+        Analyzing your rejection…
       </h1>
-      <p class="mt-3 text-muted">
+      <p
+        class="mt-3"
+        :class="style.text"
+      >
         This can take up to a minute. Please keep this page open.
       </p>
     </Card>
@@ -17,36 +28,36 @@
 </template>
 
 <script setup>
-import style from './Processing.module.scss'
-import { watch } from 'vue'
-import { useWizardStore } from '~/stores/wizard'
-import Card from '~/components/atoms/Card/Card.vue'
+import style from "./Processing.module.scss";
+import { watch } from "vue";
+import { useWizardStore } from "~/stores/wizard";
+import Card from "~/components/atoms/Card/Card.vue";
 
-const router = useRouter()
-const wizardStore = useWizardStore()
+const router = useRouter();
+const wizardStore = useWizardStore();
 
 // If navigated here without a pending submission, redirect home
-if (!wizardStore.submissionStatus || wizardStore.submissionStatus === 'done') {
-  router.replace('/')
+if (!wizardStore.getSubmissionStatus || wizardStore.getSubmissionStatus === "done") {
+  router.replace("/");
 }
 
 watch(
-  () => wizardStore.submissionStatus,
+  () => wizardStore.getSubmissionStatus,
   (status) => {
-    if (status === 'done') {
-      const resultId = wizardStore.submissionResult.id
+    if (status === "done") {
+      const resultId = wizardStore.getSubmissionResult.id;
 
-      wizardStore.$reset()
+      wizardStore.$reset();
 
-      router.push(`/results/${resultId}`)
-    } else if (status === 'error') {
-      const isRateLimited = wizardStore.submissionError?.status === 429
+      router.push(`/results/${resultId}`);
+    } else if (status === "error") {
+      const isRateLimited = wizardStore.getSubmissionError?.status === 429;
 
-      wizardStore.$reset()
+      wizardStore.$reset();
 
-      router.push(isRateLimited ? '/error?reason=rate-limit' : '/error')
+      router.push(isRateLimited ? "/error?reason=rate-limit" : "/error");
     }
   },
-  { immediate: true }
-)
+  { immediate: true },
+);
 </script>

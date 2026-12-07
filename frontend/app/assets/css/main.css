@@ -6,9 +6,8 @@
  * Design tokens (source: docs/home.html).
  * `static` makes Tailwind always emit these as CSS variables, so SCSS modules
  * can read them even when no utility class uses a given token.
- * Utilities: bg-bg, bg-surface, bg-surface-2, border-border, text-gold,
- * border-gold-soft, text-text, text-muted, rounded-card, rounded-control,
- * max-w-page, font-sans, font-serif.
+ * Templates only use Tailwind for layout; colors, borders and typography live in
+ * SCSS modules (see CONVENTIONS.md), which use the short names below.
  */
 @theme static {
   --color-bg: #2b2b2b;
@@ -44,9 +43,46 @@
   --muted: var(--color-muted);
   --radius: var(--radius-card);
   --container: var(--container-page);
+
+  --gold-hover: var(--color-gold-hover);
+  --on-gold: var(--color-on-gold);
+  --danger: var(--color-danger);
+  /* Focus rings of inputs. */
+  --gold-ring: color-mix(in srgb, var(--color-gold) 20%, transparent);
+  --danger-ring: color-mix(in srgb, var(--color-danger) 25%, transparent);
+  --radius-pill: 9999px;
+  --shadow-card: 0 30px 60px rgb(0 0 0 / 0.35);
+
+  /* Type scale. sm, lg and xl are Tailwind's text-sm/lg/xl, with their line heights. */
+  --font-size-xs: 13px;
+  --font-size-sm: 0.875rem;
+  --line-height-sm: calc(1.25 / 0.875);
+  --font-size-md: 15px;
+  --font-size-lg: 1.125rem;
+  --line-height-lg: calc(1.75 / 1.125);
+  --font-size-xl: 1.25rem;
+  --line-height-xl: 1.4;
+  --font-size-wordmark: 22px;
+  /* Fluid headings, largest first. */
+  --font-size-hero: clamp(42px, 6vw, 68px);
+  --font-size-page-title: clamp(30px, 4.5vw, 44px);
+  --font-size-quote: clamp(28px, 3.6vw, 40px);
+  --font-size-section-title: clamp(28px, 4vw, 38px);
+  --font-size-cta: clamp(26px, 3.4vw, 34px);
+  --font-size-pep-talk: clamp(24px, 3vw, 32px);
+  --font-size-card-title: clamp(24px, 3vw, 30px);
+  --font-size-step-title: clamp(22px, 2.2vw, 26px);
+
+  /* Transitions (Tailwind's default easing). */
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --duration-fast: 150ms;
+  --duration-base: 200ms;
 }
 
-/* The mockup's single breakpoint. */
+/* Breakpoints: defined only here. nuxt.config.ts passes these media queries to SCSS modules
+   (`@include media(mobile)`, see app/assets/scss/_media.scss), so keep each variant on one line,
+   in the form used below.
+   The mockup's single breakpoint. */
 @custom-variant mobile (@media (max-width: 860px));
 @custom-variant desktop (@media (min-width: 861px));
 /* Desktop with enough height to lock a page to the viewport (used by the wizard). */
@@ -67,14 +103,6 @@
     color-scheme: dark;
   }
 
-  /* Smooth scrolling for plain in-page anchors. Router navigations set their own behaviour
-     (app/router.options.ts), so page changes still jump instantly. */
-  @media (prefers-reduced-motion: no-preference) {
-    html {
-      scroll-behavior: smooth;
-    }
-  }
-
   body {
     font-size: 16px;
     line-height: 1.6;
@@ -87,14 +115,6 @@
 @utility site-container {
   width: min(100% - 40px, var(--container-page));
   margin-inline: auto;
-}
-
-@utility eyebrow {
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--color-gold);
 }
 
 html,

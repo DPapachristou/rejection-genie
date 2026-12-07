@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Services\WizardConfigService;
 use App\Support\StructuredAnalysis;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Model;
@@ -71,10 +72,12 @@ class Submission extends Model
      */
     public function publicContext(): array
     {
+        $wizard = app(WizardConfigService::class);
+
         return [
             'role' => $this->role,
-            'stage' => $this->stage,
-            'feedback' => $this->feedback,
+            'stage' => $wizard->optionLabel('stage', $this->stage),
+            'feedback' => $wizard->optionLabel('feedback', $this->feedback),
         ];
     }
 }

@@ -1,0 +1,48 @@
+.button {
+  border-radius: var(--radius-control);
+  font-weight: 600;
+  line-height: 1.6;
+  white-space: nowrap;
+  cursor: pointer;
+  transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke;
+  transition-timing-function: var(--ease-standard);
+  transition-duration: var(--duration-fast);
+
+  &:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+  }
+}
+
+.primary {
+  background-color: var(--gold);
+  color: var(--on-gold);
+
+  @include hover {
+    background-color: var(--gold-hover);
+  }
+}
+
+.ghost {
+  border: 1px solid var(--border);
+  color: var(--text);
+
+  @include hover {
+    border-color: var(--gold);
+  }
+}
+
+.md {
+  font-size: var(--font-size-md);
+}
+
+// Keeps the button's 1.6 line height.
+.sm {
+  font-size: var(--font-size-sm);
+}
+
+.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}

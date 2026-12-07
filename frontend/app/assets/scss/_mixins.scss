@@ -1,0 +1,46 @@
+// Styles shared by several SCSS modules: `@use "~/assets/scss/mixins" as *;`
+
+// Small gold uppercase label above a heading.
+@mixin eyebrow {
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+// Pill with a thin border (role, stage and feedback tags).
+@mixin tag {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  font-size: var(--font-size-xs);
+  color: var(--muted);
+}
+
+// Gold outlined circle around a step or reason number.
+@mixin step-number {
+  border: 1.5px solid var(--gold);
+  border-radius: var(--radius-pill);
+  font-size: var(--font-size-md);
+  font-weight: 600;
+  color: var(--gold);
+}
+
+// Grey placeholder shape in loading skeletons.
+@mixin skeleton-shape($radius: var(--radius-pill)) {
+  border-radius: $radius;
+  background-color: var(--surface-2);
+}
+
+// Hidden on screen but still read by screen readers (same as Tailwind's sr-only).
+@mixin sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border-width: 0;
+}

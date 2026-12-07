@@ -1,17 +1,22 @@
 <template>
   <!-- Analyses saved before structured output are free-form markdown. -->
   <Card class="p-7 mobile:p-5">
+    <!-- Exception to the layout-only rule: `prose` (@tailwindcss/typography) styles any markdown element
+         the old analyses may contain; its colors are set in the module. See CONVENTIONS.md. -->
     <div
-      class="prose prose-invert max-w-none break-words prose-headings:text-text prose-strong:text-text prose-p:text-muted prose-li:text-muted prose-li:marker:text-gold prose-a:text-gold"
+      class="prose max-w-none"
+      :class="style.content"
       v-html="html"
     />
   </Card>
 </template>
 
 <script setup>
-import { marked } from 'marked';
-import DOMPurify from 'dompurify';
-import Card from '~/components/atoms/Card/Card.vue';
+import { marked } from "marked";
+import DOMPurify from "dompurify";
+import Card from "~/components/atoms/Card/Card.vue";
+
+import style from "./ResultsLegacy.module.scss";
 
 const props = defineProps({
   markdown: {
@@ -20,6 +25,5 @@ const props = defineProps({
   },
 });
 
-// Rendered on the client only (the results page fetches in onMounted), where DOMPurify has a DOM.
 const html = computed(() => DOMPurify.sanitize(marked(props.markdown)));
 </script>

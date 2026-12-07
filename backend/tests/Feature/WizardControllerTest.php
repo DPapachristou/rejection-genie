@@ -6,6 +6,7 @@ use App\Models\Submission;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Client\Request;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -67,11 +68,11 @@ class WizardControllerTest extends TestCase
         return [
             'role'             => 'Backend Developer',
             'industry'         => 'Software',
-            'country'          => 'Greece',
-            'experience_level' => 'Mid Level',
-            'stage'            => 'Technical Interview',
-            'feedback'         => 'None',
-            'salary_discussed' => 'No',
+            'country'          => 'GR',
+            'experience_level' => 'mid_level',
+            'stage'            => 'technical_assessment',
+            'feedback'         => 'none',
+            'salary_discussed' => 'no',
         ];
     }
 
@@ -226,7 +227,7 @@ class WizardControllerTest extends TestCase
                 'analysis' => self::FAKE_ANALYSIS,
                 'context'  => [
                     'role'     => 'Backend Developer',
-                    'stage'    => 'Technical Interview',
+                    'stage'    => 'Technical test or assessment',
                     'feedback' => 'None',
                 ],
             ]);
@@ -287,10 +288,10 @@ class WizardControllerTest extends TestCase
     {
         $payload = $this->validPayload() + [
             'notes'              => 'They said my answers were too short.',
-            'salary_discussed'   => 'Yes',
+            'salary_discussed'   => 'yes',
             'currency'           => 'EUR',
-            'period'             => 'Yearly',
-            'salary_type'        => 'Gross',
+            'period'             => 'yearly',
+            'salary_type'        => 'gross',
             'amount'             => 55000,
             'job_description'    => 'We need a backend developer.',
             'overall_impression' => 'It felt rushed.',
@@ -331,6 +332,131 @@ class WizardControllerTest extends TestCase
 
         $this->assertDatabaseCount('submissions', 0);
         Http::assertNothingSent();
+    }
+
+    public static function oldLabelValues(): array
+    {
+        return [
+            'country name'     => ['country', 'Greece'],
+            'experience_level' => ['experience_level', 'Mid Level'],
+            'stage'            => ['stage', 'Technical test or assessment'],
+            'feedback'         => ['feedback', 'None'],
+            'salary_discussed' => ['salary_discussed', 'No'],
+            'period'           => ['period', 'Monthly'],
+            'salary_type'      => ['salary_type', 'Gross'],
+        ];
+    }
+
+    #[DataProvider('oldLabelValues')]
+    public function test_submit_rejects_old_label_values_with_422(string $field, string $label): void
+    {
+        $this->postJson('/api/wizard/submit', [$field => $label] + $this->validPayload())
+            ->assertStatus(422)
+            ->assertJsonValidationErrors([$field]);
+
+        $this->assertDatabaseCount('submissions', 0);
+        Http::assertNothingSent();
+    }
+
+    public function test_submit_accepts_every_option_key_and_stores_it(): void
+    {
+        $payload = [
+            'experience_level' => 'executive',
+            'stage'            => 'offer',
+            'feedback'         => 'positive',
+            'salary_discussed' => 'yes',
+            'currency'         => 'EUR',
+            'period'           => 'monthly',
+            'salary_type'      => 'net',
+            'amount'           => 2500,
+        ] + $this->validPayload();
+
+        $id = $this->postJson('/api/wizard/submit', $payload)->assertStatus(201)->json('id');
+
+        $this->assertDatabaseHas('submissions', [
+            'public_id'        => $id,
+            'country'          => 'GR',
+            'experience_level' => 'executive',
+            'stage'            => 'offer',
+            'feedback'         => 'positive',
+            'salary_discussed' => 'yes',
+            'period'           => 'monthly',
+            'salary_type'      => 'net',
+        ]);
+    }
+
+    public function test_openai_prompt_uses_display_labels_not_keys(): void
+    {
+        $payload = [
+            'salary_discussed' => 'yes',
+            'currency'         => 'EUR',
+            'period'           => 'yearly',
+            'salary_type'      => 'gross',
+            'amount'           => 55000,
+        ] + $this->validPayload();
+
+        $this->postJson('/api/wizard/submit', $payload)->assertStatus(201);
+
+        $prompt = Http::recorded()[0][0]->data()['messages'][1]['content'];
+
+        $this->assertStringContainsString('**Country:** Greece', $prompt);
+        $this->assertStringContainsString('**Experience Level:** Mid Level', $prompt);
+        $this->assertStringContainsString('**Hiring Stage Reached:** Technical test or assessment', $prompt);
+        $this->assertStringContainsString('**Feedback Received:** None', $prompt);
+        $this->assertStringContainsString('**Salary Discussed:** EUR 55000 Gross (Yearly)', $prompt);
+    }
+
+    public function test_context_shows_labels_and_keeps_unknown_old_values(): void
+    {
+        $submission = Submission::create([
+            'stage'    => 'Technical Interview',
+            'feedback' => 'negative',
+        ] + $this->validPayload() + ['analysis' => self::LEGACY_MARKDOWN]);
+
+        $this->getJson("/api/wizard/submission/{$submission->public_id}")
+            ->assertOk()
+            ->assertJsonPath('context.stage', 'Technical Interview')
+            ->assertJsonPath('context.feedback', 'Negative');
+    }
+
+    private function dailyLimitKey(): string
+    {
+        return 'openai_calls:' . now()->format('Y-m-d');
+    }
+
+    public function test_51st_attempt_of_the_day_returns_limit_message_without_calling_openai(): void
+    {
+        // 50 attempts already made today (the per-IP throttle stops a test from making them for real).
+        Cache::put($this->dailyLimitKey(), 50, now()->endOfDay());
+
+        $id = $this->postJson('/api/wizard/submit', $this->validPayload())
+            ->assertStatus(201)
+            ->assertJson(['status' => 'message', 'analysis' => Submission::DAILY_LIMIT_MESSAGE])
+            ->json('id');
+
+        $this->assertDatabaseHas('submissions', ['public_id' => $id, 'analysis' => Submission::DAILY_LIMIT_MESSAGE]);
+        Http::assertNothingSent();
+    }
+
+    public function test_failed_openai_call_still_counts_toward_the_daily_limit(): void
+    {
+        Cache::put($this->dailyLimitKey(), 49, now()->endOfDay());
+        $this->fakeOpenAiContent('Sorry, here is some markdown instead.');
+
+        // The 50th attempt calls OpenAI and fails...
+        $this->postJson('/api/wizard/submit', $this->validPayload())
+            ->assertStatus(201)
+            ->assertJson(['status' => 'message', 'analysis' => Submission::FAILURE_MESSAGE]);
+
+        Http::assertSentCount(1);
+        $this->assertSame(50, Cache::get($this->dailyLimitKey()));
+
+        // ...but still used the last slot: the 51st hits the limit without calling OpenAI.
+        $this->postJson('/api/wizard/submit', $this->validPayload())
+            ->assertStatus(201)
+            ->assertJson(['status' => 'message', 'analysis' => Submission::DAILY_LIMIT_MESSAGE]);
+
+        Http::assertSentCount(1);
     }
 
     public function test_sixth_submit_from_same_ip_within_an_hour_returns_429(): void

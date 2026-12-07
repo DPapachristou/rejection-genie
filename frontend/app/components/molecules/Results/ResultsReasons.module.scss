@@ -1,0 +1,23 @@
+@use "~/assets/scss/mixins" as *;
+
+.title {
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+  line-height: var(--line-height-xl);
+}
+
+.number {
+  @include step-number;
+}
+
+.reasonTitle {
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+  line-height: 1.375;
+  overflow-wrap: break-word;
+}
+
+.explanation {
+  color: var(--muted);
+  overflow-wrap: break-word;
+}

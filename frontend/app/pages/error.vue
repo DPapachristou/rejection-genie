@@ -7,6 +7,6 @@
 <script setup>
 import Error from '../components/organisms/Error.vue'
 
-definePageMeta({ layout: 'compact' })
+definePageMeta({ footer: 'compact' })
 
 </script>

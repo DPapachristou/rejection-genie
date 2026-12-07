@@ -6,6 +6,14 @@
   >
     <slot />
   </NuxtLink>
+  <a
+    v-else-if="href"
+    :href="href"
+    :class="classes"
+    @click="emit('click', $event)"
+  >
+    <slot />
+  </a>
   <button
     v-else
     :type="type"
@@ -18,25 +26,30 @@
 </template>
 
 <script setup>
+import style from "./Button.module.scss";
+
 const props = defineProps({
   variant: {
     type: String,
-    default: 'primary',
-    validator: (val) => ['primary', 'ghost'].includes(val),
+    default: "primary",
+    validator: (val) => ["primary", "ghost"].includes(val),
   },
   size: {
     type: String,
-    default: 'md',
-    validator: (val) => ['md', 'sm'].includes(val),
+    default: "md",
+    validator: (val) => ["md", "sm"].includes(val),
   },
-  // When set, renders a NuxtLink instead of a <button>.
   to: {
     type: [String, Object],
     default: null,
   },
+  href: {
+    type: String,
+    default: null,
+  },
   type: {
     type: String,
-    default: 'button',
+    default: "button",
   },
   disabled: {
     type: Boolean,
@@ -44,29 +57,29 @@ const props = defineProps({
   },
 });
 
-const emit = defineEmits(['click']);
+const emit = defineEmits(["click"]);
 
 const variantClasses = {
-  primary: 'bg-gold text-on-gold hover:bg-gold-hover',
-  ghost: 'border border-border text-text hover:border-gold',
+  primary: style.primary,
+  ghost: style.ghost,
 };
 
 const sizeClasses = {
-  md: 'px-6 py-3.5 text-[15px]',
-  sm: 'px-4 py-[9px] text-sm',
+  md: ["px-6 py-3.5", style.md],
+  sm: ["px-4 py-[9px]", style.sm],
 };
 
 const classes = computed(() => [
-  'inline-flex items-center justify-center gap-2 rounded-control font-semibold leading-[1.6] whitespace-nowrap cursor-pointer transition-colors duration-150',
-  'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold',
+  "inline-flex items-center justify-center gap-2",
+  style.button,
   variantClasses[props.variant],
   sizeClasses[props.size],
-  props.disabled && 'opacity-50 cursor-not-allowed pointer-events-none',
+  props.disabled && style.disabled,
 ]);
 
 const handleClick = (event) => {
   if (!props.disabled) {
-    emit('click', event);
+    emit("click", event);
   }
 };
 </script>

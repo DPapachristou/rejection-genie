@@ -9,6 +9,10 @@ use RuntimeException;
 
 class RejectionAnalysisService
 {
+    public function __construct(private WizardConfigService $wizard)
+    {
+    }
+
     /**
      * Returns the validated structured analysis.
      *
@@ -160,20 +164,20 @@ class RejectionAnalysisService
             "",
             "**Role:** {$data['role']}",
             "**Industry:** {$data['industry']}",
-            "**Country:** {$data['country']}",
-            "**Experience Level:** {$data['experience_level']}",
-            "**Hiring Stage Reached:** {$data['stage']}",
-            "**Feedback Received:** {$data['feedback']}",
+            '**Country:** ' . $this->wizard->optionLabel('countries', $data['country']),
+            '**Experience Level:** ' . $this->wizard->optionLabel('experience_level', $data['experience_level']),
+            '**Hiring Stage Reached:** ' . $this->wizard->optionLabel('stage', $data['stage']),
+            '**Feedback Received:** ' . $this->wizard->optionLabel('feedback', $data['feedback']),
         ];
 
         if (!empty($data['notes'])) {
             $parts[] = "**Additional Notes:** {$data['notes']}";
         }
 
-        if ($data['salary_discussed'] === 'Yes' && !empty($data['amount'])) {
+        if ($data['salary_discussed'] === 'yes' && !empty($data['amount'])) {
             $currency = $data['currency'] ?? '';
-            $period = $data['period'] ?? '';
-            $salaryType = $data['salary_type'] ?? '';
+            $period = $this->wizard->optionLabel('period', $data['period'] ?? null) ?? '';
+            $salaryType = $this->wizard->optionLabel('salary_type', $data['salary_type'] ?? null) ?? '';
             $parts[] = "**Salary Discussed:** {$currency} {$data['amount']} {$salaryType} ({$period})";
         }
 

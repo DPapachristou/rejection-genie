@@ -1,0 +1,32 @@
+@use "~/assets/scss/mixins" as *;
+
+.skeleton {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+}
+
+.progress {
+  border: 1px solid var(--gold-soft);
+  border-radius: var(--radius);
+  background-color: var(--surface);
+}
+
+.circle,
+.line {
+  @include skeleton-shape;
+}
+
+.block {
+  @include skeleton-shape(var(--radius-control));
+}
+
+.actions {
+  border-top: 1px solid var(--border);
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.5;
+  }
+}

@@ -1,0 +1,26 @@
+@use "~/assets/scss/mixins" as *;
+
+.section {
+  border-top: 1px solid var(--border);
+}
+
+.eyebrow {
+  @include eyebrow;
+}
+
+.title {
+  font-size: var(--font-size-section-title);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.cardTitle {
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+  line-height: var(--line-height-lg);
+}
+
+.text {
+  color: var(--muted);
+}

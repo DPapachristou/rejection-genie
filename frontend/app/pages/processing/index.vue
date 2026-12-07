@@ -7,5 +7,5 @@
 <script setup>
 import Processing from '../../components/organisms/Processing/Processing.vue'
 
-definePageMeta({ layout: 'compact' })
+definePageMeta({ footer: 'compact' })
 </script>
