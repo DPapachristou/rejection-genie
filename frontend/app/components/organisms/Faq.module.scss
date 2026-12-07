@@ -1,0 +1,49 @@
+@use "~/assets/scss/mixins" as *;
+
+.title {
+  @include section-title;
+}
+
+.intro {
+  color: var(--muted);
+}
+
+.item {
+  border-bottom: 1px solid var(--line);
+}
+
+.question {
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+  list-style: none;
+  cursor: pointer;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+
+  // Plus sign that turns into a cross when open. Empty alternative text: screen readers skip it.
+  &::after {
+    content: "+";
+    content: "+" / "";
+    flex-shrink: 0;
+    font-size: var(--font-size-2xl);
+    font-weight: 400;
+    color: var(--accent);
+    transition: transform var(--duration-base) var(--ease-standard);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+    border-radius: 4px;
+  }
+
+  details[open] > &::after {
+    transform: rotate(45deg);
+  }
+}
+
+.answer {
+  color: var(--muted);
+}

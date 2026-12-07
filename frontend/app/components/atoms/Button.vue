@@ -32,12 +32,7 @@ const props = defineProps({
   variant: {
     type: String,
     default: "primary",
-    validator: (val) => ["primary", "ghost"].includes(val),
-  },
-  size: {
-    type: String,
-    default: "md",
-    validator: (val) => ["md", "sm"].includes(val),
+    validator: (val) => ["primary", "ghost", "light"].includes(val),
   },
   to: {
     type: [String, Object],
@@ -59,21 +54,17 @@ const props = defineProps({
 
 const emit = defineEmits(["click"]);
 
+// primary: accent; ghost: outlined; light: white, for the accent background of the final call to action.
 const variantClasses = {
   primary: style.primary,
   ghost: style.ghost,
-};
-
-const sizeClasses = {
-  md: ["px-6 py-3.5", style.md],
-  sm: ["px-4 py-[9px]", style.sm],
+  light: style.light,
 };
 
 const classes = computed(() => [
-  "inline-flex items-center justify-center gap-2",
+  "inline-flex items-center justify-center gap-2 px-[20.5px] py-[12.5px]",
   style.button,
   variantClasses[props.variant],
-  sizeClasses[props.size],
   props.disabled && style.disabled,
 ]);
 

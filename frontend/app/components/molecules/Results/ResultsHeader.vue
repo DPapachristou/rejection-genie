@@ -1,30 +1,31 @@
 <template>
   <header>
-    <span :class="style.eyebrow">Your analysis</span>
+    <Chip variant="accent">Your analysis</Chip>
     <h1
-      class="mt-3"
+      class="mt-3.5"
       :class="style.title"
     >
       {{ title }}
     </h1>
     <ul
       v-if="tags.length"
-      class="flex flex-wrap gap-2 mt-5"
+      class="flex flex-wrap gap-2 mt-[18px]"
       aria-label="About this application"
     >
-      <li
+      <Chip
         v-for="tag in tags"
         :key="tag"
-        class="px-2.5 py-1"
-        :class="style.tag"
+        as="li"
       >
         {{ tag }}
-      </li>
+      </Chip>
     </ul>
   </header>
 </template>
 
 <script setup>
+import Chip from "~/components/atoms/Chip.vue";
+
 import style from "./ResultsHeader.module.scss";
 
 const props = defineProps({

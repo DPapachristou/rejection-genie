@@ -2,16 +2,14 @@
   <div class="w-full">
     <Hero />
     <HowItWorks />
-    <WhatYouGet />
-    <HonestNote />
+    <Faq />
     <FinalCta />
   </div>
 </template>
 
 <script setup>
-import Hero from '~/components/organisms/Hero.vue';
-import HowItWorks from '~/components/organisms/HowItWorks.vue';
-import WhatYouGet from '~/components/organisms/WhatYouGet.vue';
-import HonestNote from '~/components/organisms/HonestNote.vue';
-import FinalCta from '~/components/organisms/FinalCta.vue';
+import Hero from "~/components/organisms/Hero.vue";
+import HowItWorks from "~/components/organisms/HowItWorks.vue";
+import Faq from "~/components/organisms/Faq.vue";
+import FinalCta from "~/components/organisms/FinalCta.vue";
 </script>

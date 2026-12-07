@@ -1,4 +1,4 @@
-// On desktop the step list stays in view while a long step scrolls.
+// On desktop the progress card stays in view while a long step scrolls.
 .progress {
   @include media(desktop) {
     position: sticky;

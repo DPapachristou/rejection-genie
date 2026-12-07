@@ -10,11 +10,14 @@
 | SubmitWizardRequest for validation. Plain arrays and scalars only, so
 | `php artisan config:cache` works.
 |
+| Steps: id, title (the step's name, in the progress list), headline (the
+| question shown as the step's heading), description and fields.
+|
 | Fields:
 | - name: the submit API key
 | - type: text | number | select | textarea | file
-| - width: the field's share of a row on desktop: full; half (two per row in the
-|   dense layout of short desktop windows, full width otherwise); or third
+| - width: the field's share of a row on desktop: full, half (two per row) or
+|   third. On mobile every field is full width.
 | - options (select): an option set below, or "countries" (App\Support\Countries)
 | - required_if: required when another field has a given value. Checked by the
 |   wizard; the API accepts these fields empty, as before.
@@ -23,14 +26,15 @@
 |
 */
 
-$salaryDiscussed = ['field' => 'salary_discussed', 'value' => 'yes', 'message' => 'Please fill this field since salary was discussed'];
+$salaryDiscussed = ['field' => 'salary_discussed', 'value' => 'yes', 'message' => 'Please fill this in, since salary was discussed.'];
 
 return [
 
     'steps' => [
         [
             'id' => 'role_context',
-            'title' => 'Role Context',
+            'title' => 'Role context',
+            'headline' => 'What role was it?',
             'description' => 'Give us some context about the role you applied for.',
             'fields' => [
                 ['name' => 'role', 'type' => 'text', 'label' => 'Role title', 'placeholder' => 'e.g. Frontend Developer', 'required' => true, 'width' => 'half', 'max_length' => 255],
@@ -41,7 +45,8 @@ return [
         ],
         [
             'id' => 'hiring_process',
-            'title' => 'Hiring Process',
+            'title' => 'Hiring process',
+            'headline' => 'How far did you get?',
             'description' => 'Tell us about the hiring process you went through.',
             'fields' => [
                 ['name' => 'stage', 'type' => 'select', 'label' => 'Stage reached', 'placeholder' => 'Select stage', 'required' => true, 'width' => 'half', 'options' => 'stage'],
@@ -51,8 +56,9 @@ return [
         ],
         [
             'id' => 'salary_benefits',
-            'title' => 'Salary & Benefits',
-            'description' => 'Share details about salary and benefits discussed.',
+            'title' => 'Salary & benefits',
+            'headline' => 'Did money come up?',
+            'description' => 'Share what was discussed about pay.',
             'fields' => [
                 ['name' => 'salary_discussed', 'type' => 'select', 'label' => 'Did compensation come up?', 'placeholder' => 'Select yes or no', 'required' => true, 'width' => 'full', 'options' => 'yes_no'],
                 ['name' => 'currency', 'type' => 'text', 'label' => 'Currency', 'placeholder' => 'e.g. USD, EUR', 'required' => false, 'width' => 'third', 'max_length' => 10,
@@ -67,7 +73,8 @@ return [
         ],
         [
             'id' => 'job_description',
-            'title' => 'Job Description',
+            'title' => 'Job description',
+            'headline' => 'What did they ask for?',
             'description' => 'Share the job description you were applying for.',
             'fields' => [
                 ['name' => 'job_description', 'type' => 'textarea', 'label' => 'Job description', 'placeholder' => 'Paste the job ad here', 'required' => false, 'width' => 'full', 'max_length' => 10000],
@@ -78,7 +85,8 @@ return [
         ],
         [
             'id' => 'your_impression',
-            'title' => 'Your Impression',
+            'title' => 'Your impression',
+            'headline' => 'How did it feel?',
             'description' => 'Share your overall impression of the company and the interview process.',
             'fields' => [
                 ['name' => 'overall_impression', 'type' => 'textarea', 'label' => 'Your impressions of the hiring process', 'placeholder' => 'What felt off? Anything they said?', 'required' => false, 'width' => 'full', 'max_length' => 5000],

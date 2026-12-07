@@ -1,0 +1,19 @@
+.chip {
+  border: 1px solid;
+  border-radius: var(--radius-pill);
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  line-height: var(--line-height-body);
+}
+
+.neutral {
+  border-color: var(--line);
+  background-color: var(--surface);
+  color: var(--ink);
+}
+
+.accent {
+  border-color: transparent;
+  background-color: var(--accent-soft);
+  color: var(--accent);
+}

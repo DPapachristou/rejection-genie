@@ -1,31 +1,13 @@
 .title {
-  font-size: var(--font-size-step-title);
+  font-size: var(--font-size-page-title);
   font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
-  color: var(--text);
-
-  @include media(desktop) {
-    font-size: var(--font-size-card-title);
-  }
-
-  @include media(dense) {
-    font-size: var(--font-size-step-title);
-  }
 }
 
-// Keeps the small line height on desktop too.
 .description {
-  font-size: var(--font-size-sm);
-  line-height: var(--line-height-sm);
   color: var(--muted);
 
-  @include media(desktop) {
-    font-size: var(--font-size-md);
-  }
-
   @include media(dense) {
-    font-size: var(--font-size-sm);
+    font-size: var(--font-size-md);
   }
 }
 
@@ -38,14 +20,14 @@
 
 // When the page scrolls, Previous/Continue stay visible at the bottom of the screen.
 .actions {
-  border-top: 1px solid var(--border);
+  border-top: 1px solid var(--line);
 
   @include media(flow) {
     position: sticky;
     bottom: 0;
     z-index: 10;
-    border-bottom-right-radius: calc(var(--radius) - 1px);
-    border-bottom-left-radius: calc(var(--radius) - 1px);
+    border-bottom-right-radius: calc(var(--radius-lg) - 1px);
+    border-bottom-left-radius: calc(var(--radius-lg) - 1px);
     background-color: var(--surface);
   }
 }

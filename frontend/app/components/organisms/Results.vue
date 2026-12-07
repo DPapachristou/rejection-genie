@@ -1,12 +1,12 @@
 <template>
-  <!-- Reading column: narrower than the 1120px page container. -->
-  <div class="site-container py-14 mobile:py-10">
-    <div class="w-full max-w-[720px] mx-auto">
+  <!-- Reading column: narrower than the 1160px page container. -->
+  <div class="site-container pt-14 pb-20 mobile:pt-8 mobile:pb-14">
+    <div class="w-full max-w-[780px] mx-auto">
       <ResultsSkeleton v-if="isLoading" />
 
       <article
         v-else
-        class="grid gap-10 mobile:gap-8"
+        class="grid gap-12 mobile:gap-9"
       >
         <ResultsHeader :context="result.context" />
 
@@ -24,7 +24,7 @@
 
         <Card
           v-else
-          class="px-8 py-10 mobile:px-6"
+          class="px-8 py-10 mobile:px-5 mobile:py-8"
           :class="style.message"
         >
           <p :class="style.messageText">{{ result.analysis }}</p>

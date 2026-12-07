@@ -1,18 +1,14 @@
-@use "~/assets/scss/mixins" as *;
-
 .card {
   text-align: center;
 }
 
-.eyebrow {
-  @include eyebrow;
+.lamp {
+  color: var(--accent);
 }
 
 .title {
-  font-size: var(--font-size-card-title);
+  font-size: var(--font-size-page-title);
   font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
 }
 
 .text {

@@ -1,6 +1,9 @@
 <template>
   <select
     v-if="isSelect"
+    :id="id"
+    :aria-invalid="ariaInvalid"
+    :aria-describedby="describedBy"
     @change="$emit('update:modelValue', $event.target.value)"
     :placeholder="placeholder"
     :value="modelValue"
@@ -26,6 +29,9 @@
 
   <textarea
     v-else-if="isTextarea"
+    :id="id"
+    :aria-invalid="ariaInvalid"
+    :aria-describedby="describedBy"
     :placeholder="placeholder"
     :value="modelValue"
     :class="textareaClasses"
@@ -34,6 +40,9 @@
 
   <input
     v-else
+    :id="id"
+    :aria-invalid="ariaInvalid"
+    :aria-describedby="describedBy"
     :type="inputType"
     :placeholder="placeholder"
     :value="modelValue"
@@ -67,23 +76,35 @@ const props = defineProps({
     type: String,
     default: "",
   },
+  // For the field's <label for>.
+  id: {
+    type: String,
+    default: undefined,
+  },
+  // Id of the element with the error message, read with the field while it has an error.
+  errorId: {
+    type: String,
+    default: undefined,
+  },
 });
 
 const isSelect = computed(() => props.type === "select");
 const isTextarea = computed(() => props.type === "textarea");
 const isEmpty = computed(() => !props.modelValue);
+const ariaInvalid = computed(() => (props.error ? "true" : undefined));
+const describedBy = computed(() => (props.error ? props.errorId : undefined));
 
 // Numbers are validated by the wizard, so they use a plain text input (no browser spinner).
 const inputType = computed(() => (props.type === "number" ? "text" : props.type));
 
-const controlClasses = computed(() => ["block w-full px-3.5 py-2.5", style.control, props.error && style.error]);
+const controlClasses = computed(() => ["block w-full px-3.5", style.control, props.error && style.error]);
 
 const selectClasses = computed(() => [
   controlClasses.value,
-  "h-11 dense:h-10",
+  "h-12 pr-9 dense:h-11",
   style.select,
   isEmpty.value && style.empty,
 ]);
-const textareaClasses = computed(() => [controlClasses.value, "h-46 desktop:h-36 dense:h-24", style.textarea]);
-const inputClasses = computed(() => [controlClasses.value, "h-11 dense:h-10"]);
+const textareaClasses = computed(() => [controlClasses.value, "py-3 h-46 desktop:h-36 dense:h-24", style.textarea]);
+const inputClasses = computed(() => [controlClasses.value, "h-12 dense:h-11"]);
 </script>

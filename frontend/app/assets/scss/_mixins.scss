@@ -1,35 +1,43 @@
 // Styles shared by several SCSS modules: `@use "~/assets/scss/mixins" as *;`
 
-// Small gold uppercase label above a heading.
-@mixin eyebrow {
-  font-size: var(--font-size-xs);
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--gold);
+// Accent square with a number or an arrow (example and result reasons, next steps).
+// Sizes differ per use, so width and height stay in the template.
+@mixin marker-square($radius: var(--radius-sm)) {
+  border-radius: $radius;
+  background-color: var(--accent-soft);
+  color: var(--accent);
 }
 
-// Pill with a thin border (role, stage and feedback tags).
-@mixin tag {
-  border: 1px solid var(--border);
-  border-radius: var(--radius-pill);
-  font-size: var(--font-size-xs);
-  color: var(--muted);
+// White item with a thin border (next steps, example steps).
+@mixin list-item($radius: var(--radius-control)) {
+  border: 1px solid var(--line);
+  border-radius: $radius;
+  background-color: var(--surface);
 }
 
-// Gold outlined circle around a step or reason number.
-@mixin step-number {
-  border: 1.5px solid var(--gold);
-  border-radius: var(--radius-pill);
-  font-size: var(--font-size-md);
-  font-weight: 600;
-  color: var(--gold);
+// Section heading of the landing page (feature rows, FAQ).
+@mixin section-title {
+  font-size: var(--font-size-section-title);
+  font-weight: 700;
 }
 
-// Grey placeholder shape in loading skeletons.
+// Light placeholder shape in loading skeletons.
 @mixin skeleton-shape($radius: var(--radius-pill)) {
   border-radius: $radius;
-  background-color: var(--surface-2);
+  background-color: var(--line);
+}
+
+// Pulsing loading skeleton, still when the user prefers reduced motion.
+@mixin skeleton-pulse {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: skeleton-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  @keyframes skeleton-pulse {
+    50% {
+      opacity: 0.5;
+    }
+  }
 }
 
 // Hidden on screen but still read by screen readers (same as Tailwind's sr-only).

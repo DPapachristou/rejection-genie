@@ -1,27 +1,45 @@
 <template>
-  <nav
-    aria-label="Wizard steps"
-    class="flex flex-col gap-1 p-3 mobile:flex-row mobile:justify-between mobile:gap-0 mobile:px-2 mobile:py-2.5"
-    :class="style.nav"
+  <aside
+    aria-label="Progress"
+    class="p-5"
+    :class="style.progress"
   >
-    <div
-      v-for="step in steps"
-      :key="step.id"
-      class="flex items-center gap-3 px-3 py-2 dense:py-1 shrink-0 mobile:px-1.5 mobile:py-1"
-      :class="[style.item, STATUS_CLASSES[step.status]]"
-      :aria-current="ARIA_CURRENT[step.status]"
+    <p
+      class="mb-3"
+      :class="style.label"
     >
-      <div
-        class="grid place-items-center w-9 h-9 shrink-0"
-        :class="style.marker"
-      >
-        <span>{{ step.marker }}</span>
-      </div>
-      <span :class="style.label">
-        {{ step.title }}
-      </span>
+      {{ label }}
+    </p>
+    <div
+      class="h-1.5 mb-[18px] mobile:mb-0"
+      :class="style.bar"
+      aria-hidden="true"
+    >
+      <span
+        class="block h-full"
+        :class="style.fill"
+        :style="fillStyle"
+      ></span>
     </div>
-  </nav>
+    <!-- Desktop only: on mobile the label and the bar are enough. -->
+    <ol class="grid gap-1 mobile:hidden">
+      <li
+        v-for="step in steps"
+        :key="step.id"
+        class="flex items-center gap-3 px-3 py-2.5 dense:py-1.5"
+        :class="[style.item, STATUS_CLASSES[step.status]]"
+        :aria-current="ARIA_CURRENT[step.status]"
+      >
+        <span
+          class="grid place-items-center w-[26px] h-[26px] shrink-0"
+          :class="style.marker"
+        >
+          {{ step.marker }}
+        </span>
+        {{ step.title }}
+      </li>
+    </ol>
+  </aside>
 </template>
 
 <script setup>
@@ -50,6 +68,14 @@ const currentStepIndex = computed(() =>
     props.steps.findIndex((step) => step.id === props.currentStepId),
   ),
 );
+
+const label = computed(() => `Step ${currentStepIndex.value + 1} of ${props.steps.length}`);
+
+// Empty on the first step, full on the last (the mockup's step 3 of 5 is half full).
+const fillStyle = computed(() => {
+  const lastIndex = Math.max(1, props.steps.length - 1);
+  return { width: `${(currentStepIndex.value / lastIndex) * 100}%` };
+});
 
 // 'done' | 'current' | 'upcoming'
 const resolveStatus = (index) => {

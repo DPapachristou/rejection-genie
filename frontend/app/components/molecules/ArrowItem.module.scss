@@ -1,0 +1,34 @@
+@use "~/assets/scss/mixins" as *;
+
+.item {
+  @include list-item;
+  overflow-wrap: break-word;
+}
+
+.arrow {
+  @include marker-square;
+  font-size: var(--font-size-md);
+  font-weight: 700;
+}
+
+.text {
+  color: var(--muted);
+}
+
+.sm {
+  .title {
+    font-size: var(--font-size-md);
+  }
+
+  .text {
+    font-size: var(--font-size-sm);
+  }
+}
+
+.md {
+  border-radius: var(--radius-item);
+
+  .text {
+    font-size: var(--font-size-md);
+  }
+}

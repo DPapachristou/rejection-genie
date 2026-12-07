@@ -1,19 +1,19 @@
 @use "~/assets/scss/mixins" as *;
 
 .title {
-  font-size: var(--font-size-xl);
+  font-size: var(--font-size-3xl);
   font-weight: 700;
-  line-height: var(--line-height-xl);
 }
 
 .number {
-  @include step-number;
+  @include marker-square(var(--radius-md));
+  font-weight: 700;
 }
 
 .reasonTitle {
-  font-size: var(--font-size-lg);
+  font-size: var(--font-size-xl);
   font-weight: 700;
-  line-height: 1.375;
+  letter-spacing: -0.02em;
   overflow-wrap: break-word;
 }
 

@@ -1,20 +1,4 @@
 .title {
-  font-size: var(--font-size-xl);
+  font-size: var(--font-size-3xl);
   font-weight: 700;
-  line-height: var(--line-height-xl);
-}
-
-.step {
-  border-left: 2px solid var(--gold);
-}
-
-.action {
-  font-weight: 600;
-  overflow-wrap: break-word;
-}
-
-.why {
-  font-size: var(--font-size-md);
-  color: var(--muted);
-  overflow-wrap: break-word;
 }

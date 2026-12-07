@@ -1,71 +1,22 @@
-@use "~/assets/scss/mixins" as *;
-
-.eyebrow {
-  @include eyebrow;
+.hero {
+  text-align: center;
 }
 
 .title {
   font-size: var(--font-size-hero);
-  font-weight: 700;
-  line-height: 1.05;
-  letter-spacing: -0.03em;
+  font-weight: 800;
 }
 
 .titleAccent {
-  font-family: var(--font-serif);
-  font-weight: 400;
-  color: var(--gold);
+  color: var(--accent);
 }
 
 .lead {
-  font-size: var(--font-size-lg);
-  line-height: var(--line-height-lg);
+  font-size: var(--font-size-lead);
   color: var(--muted);
 }
 
 .note {
   font-size: var(--font-size-sm);
-  line-height: var(--line-height-sm);
   color: var(--muted);
-}
-
-// Example analysis card.
-.example {
-  box-shadow: var(--shadow-card);
-}
-
-.exampleTitle {
-  font-size: var(--font-size-lg);
-  font-weight: 700;
-  line-height: var(--line-height-lg);
-}
-
-.tag {
-  @include tag;
-}
-
-.exampleHeading {
-  font-size: var(--font-size-md);
-  font-weight: 700;
-}
-
-.exampleText {
-  font-size: var(--font-size-sm);
-  line-height: var(--line-height-sm);
-  color: var(--muted);
-}
-
-.divider {
-  border-top: 1px solid var(--border);
-}
-
-.list {
-  list-style-type: disc;
-  font-size: var(--font-size-sm);
-  line-height: var(--line-height-sm);
-  color: var(--muted);
-
-  li::marker {
-    color: var(--gold);
-  }
 }

@@ -1,22 +1,17 @@
 @use "~/assets/scss/mixins" as *;
 
 .skeleton {
-  @media (prefers-reduced-motion: no-preference) {
-    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-  }
+  @include skeleton-pulse;
 }
 
-.circle,
 .line {
   @include skeleton-shape;
 }
 
 .block {
-  @include skeleton-shape(var(--radius-control));
+  @include skeleton-shape(var(--radius-sm));
 }
 
-@keyframes pulse {
-  50% {
-    opacity: 0.5;
-  }
+.square {
+  @include skeleton-shape(var(--radius-md));
 }

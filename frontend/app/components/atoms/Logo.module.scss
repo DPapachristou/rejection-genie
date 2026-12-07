@@ -1,0 +1,32 @@
+.logo {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.lamp {
+  flex-shrink: 0;
+  color: var(--accent);
+}
+
+.md {
+  font-size: var(--font-size-logo);
+
+  .lamp {
+    width: 30px;
+    height: 30px;
+  }
+}
+
+// The footer's: the text takes the footer's muted color.
+.sm {
+  font-size: var(--font-size-lg);
+  color: var(--muted);
+
+  .lamp {
+    width: 24px;
+    height: 24px;
+  }
+}
