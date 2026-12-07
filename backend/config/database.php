@@ -38,9 +38,10 @@ return [
             'database' => env('DB_DATABASE', database_path('database.sqlite')),
             'prefix' => '',
             'foreign_key_constraints' => env('DB_FOREIGN_KEYS', true),
-            'busy_timeout' => null,
-            'journal_mode' => null,
-            'synchronous' => null,
+            // Unset = SQLite's defaults. Production: DB_JOURNAL_MODE=wal, DB_BUSY_TIMEOUT=5000, DB_SYNCHRONOUS=normal.
+            'busy_timeout' => env('DB_BUSY_TIMEOUT') ?: null,
+            'journal_mode' => env('DB_JOURNAL_MODE') ?: null,
+            'synchronous' => env('DB_SYNCHRONOUS') ?: null,
             'transaction_mode' => 'DEFERRED',
         ],
 

@@ -1,12 +1,7 @@
 <?php
 
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\WizardController;
-
-Route::get('/user', function (Request $request) {
-    return $request->user();
-})->middleware('auth:sanctum');
 
 // Not throttled: during SSR every visitor's request comes from the Nuxt server's IP,
 // and the response is static and publicly cacheable anyway.

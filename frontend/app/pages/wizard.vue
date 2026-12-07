@@ -8,4 +8,7 @@
 import Wizard from "~/components/organisms/Wizard.vue";
 
 definePageMeta({ footer: false, fitViewport: true });
+
+// Steps of the flow, not content: keep them out of search engines.
+useSeoMeta({ robots: "noindex, nofollow" });
 </script>
